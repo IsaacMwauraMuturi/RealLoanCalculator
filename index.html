@@ -693,6 +693,54 @@
         padding: 10px 2px;
       }
     }
+        /* ===== HEADER ACTIONS ===== */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .share-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+      transition: background 0.15s, transform 0.15s;
+    }
+    .share-trigger-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    .share-trigger-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* ===== CREDIT FOOTER ===== */
+    .author-credit {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .author-credit a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dotted var(--primary);
+    }
+    .author-credit a:hover {
+      color: var(--primary-dark);
+      border-bottom-style: solid;
+    }
   </style>
 </head>
 <body>
@@ -702,7 +750,13 @@
         <h1>Loan Calculator Kenya — Reducing Balance &amp; Amortization (KES)</h1>
         <p>Free Kenya loan calculator in KES. Model monthly repayments, total interest, upfront bank fees and early repayment savings for KCB, Co‑operative Bank, Equity, NBK and SACCO loans.</p>
       </div>
-      <div class="badge">KES · reducing balance</div>
+      <div class="header-actions">
+        <button class="share-trigger-btn" id="shareTriggerBtn" type="button" aria-label="Share this calculator">
+          <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+          Share
+        </button>
+        <div class="badge">KES · reducing balance</div>
+      </div>
     </header>
 
     <!-- ===== CALCULATOR (unchanged structure) ===== -->
@@ -932,8 +986,128 @@
 
     <footer style="margin-top: 32px; text-align: center; font-size: 0.8rem; color: var(--muted);">
       <p>RealLoanCalculator — free Kenya loan &amp; amortization calculator in KES. For educational and planning purposes only; not financial advice.</p>
+      <p class="author-credit">
+        Crafted with 💚 by
+        <a href="https://github.com/IsaacMwauraMuturi" target="_blank" rel="noopener noreferrer">Isaac Mwaura Muturi</a>
+        · <a href="https://github.com/IsaacMwauraMuturi" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </p>
     </footer>
   </div>
+    <script>
+    // ===== SHARE PROMPT (fixed + button-triggered) =====
+    (function () {
+      'use strict';
+
+      const SHARE_URL = 'https://realloancalculator.vercel.app/';
+      const SHARE_TEXT = 'Check out this free Kenya loan calculator — it reveals the real cost of borrowing including bank fees. Saved me thousands!';
+      const SHOW_DELAY_MS = 12000;                                  // 12 s after load
+      const DISMISS_KEY = 'rlc_share_dismissed_at';
+      const DISMISS_COOLDOWN_MS = 1000 * 60 * 60 * 24 * 7;          // 7 days
+
+      function init() {
+        const overlay   = document.getElementById('shareOverlay');
+        const closeBtn  = document.getElementById('shareCloseBtn');
+        const copyBtn   = document.getElementById('shareCopyBtn');
+        const urlInput  = document.getElementById('shareUrlInput');
+        const copiedMsg = document.getElementById('shareCopiedMsg');
+        const triggerBtn = document.getElementById('shareTriggerBtn');
+
+        if (!overlay) { console.warn('[Share] Overlay not found'); return; }
+
+        // ---- test helper: visit ?reset to clear dismissal ----
+        try {
+          if (new URLSearchParams(location.search).has('reset')) {
+            localStorage.removeItem(DISMISS_KEY);
+            console.info('[Share] Dismissal reset via ?reset');
+          }
+        } catch (e) {}
+
+        // ---- build share links ----
+        const eUrl  = encodeURIComponent(SHARE_URL);
+        const eText = encodeURIComponent(SHARE_TEXT);
+
+        const wa  = document.getElementById('shareWhatsApp');
+        const tw  = document.getElementById('shareTwitter');
+        const fb  = document.getElementById('shareFacebook');
+        const tg  = document.getElementById('shareTelegram');
+
+        if (wa) wa.href = `https://wa.me/?text=${eText}%20${eUrl}`;
+        if (tw) tw.href = `https://twitter.com/intent/tweet?text=${eText}&url=${eUrl}`;
+        if (fb) fb.href = `https://www.facebook.com/sharer/sharer.php?u=${eUrl}`;
+        if (tg) tg.href = `https://t.me/share/url?url=${eUrl}&text=${eText}`;
+
+        // ---- open / close ----
+        function openModal() {
+          overlay.classList.add('visible');
+          overlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          console.info('[Share] Modal opened');
+        }
+        function closeModal(persistDismiss) {
+          overlay.classList.remove('visible');
+          overlay.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          if (persistDismiss !== false) {
+            try { localStorage.setItem(DISMISS_KEY, Date.now().toString()); } catch (e) {}
+          }
+        }
+
+        // ---- manual trigger (header button) ----
+        if (triggerBtn) {
+          triggerBtn.addEventListener('click', openModal);
+        } else {
+          console.warn('[Share] Trigger button not found');
+        }
+
+        // ---- auto-prompt after delay (respect cooldown) ----
+        let recentlyDismissed = false;
+        try {
+          const ts = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
+          if (ts && Date.now() - ts < DISMISS_COOLDOWN_MS) recentlyDismissed = true;
+        } catch (e) {}
+
+        if (!recentlyDismissed) {
+          setTimeout(openModal, SHOW_DELAY_MS);
+        } else {
+          console.info('[Share] Auto-prompt suppressed (recently dismissed). Add ?reset to URL to test.');
+        }
+
+        // ---- close handlers ----
+        closeBtn.addEventListener('click', () => closeModal());
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && overlay.classList.contains('visible')) closeModal();
+        });
+
+        // ---- copy button ----
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(SHARE_URL);
+          } catch (e) {
+            urlInput.select();
+            document.execCommand('copy');
+          }
+          copiedMsg.classList.add('visible');
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copiedMsg.classList.remove('visible');
+            copyBtn.textContent = 'Copy';
+          }, 2200);
+        });
+
+        urlInput.addEventListener('focus', () => urlInput.select());
+      }
+
+      // Run once DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
 
   <!-- ===== SCRIPT (unchanged logic) ===== -->
   <script>
@@ -1281,92 +1455,6 @@
       });
 
       calculateLoan();
-    })();
-
-     // ===== SHARE PROMPT =====
-    (function () {
-      const SHARE_URL = 'https://realloancalculator.vercel.app/';
-      const SHARE_TEXT = 'Check out this free Kenya loan calculator — it reveals the real cost of borrowing including bank fees. Saved me thousands!';
-      const SHOW_DELAY_MS = 15000;    // 15 seconds
-      const DISMISS_KEY = 'rlc_share_dismissed_at';
-      const DISMISS_COOLDOWN_MS = 1000 * 60 * 60 * 24 * 7; // don't nag for 7 days
-
-      const overlay = document.getElementById('shareOverlay');
-      const closeBtn = document.getElementById('shareCloseBtn');
-      const copyBtn = document.getElementById('shareCopyBtn');
-      const urlInput = document.getElementById('shareUrlInput');
-      const copiedMsg = document.getElementById('shareCopiedMsg');
-
-      if (!overlay) return;
-
-      const encodedUrl = encodeURIComponent(SHARE_URL);
-      const encodedText = encodeURIComponent(SHARE_TEXT);
-
-      // Pre-fill share links
-      document.getElementById('shareWhatsApp').href =
-        `https://wa.me/?text=${encodedText}%20${encodedUrl}`;
-      document.getElementById('shareTwitter').href =
-        `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
-      document.getElementById('shareFacebook').href =
-        `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
-      document.getElementById('shareTelegram').href =
-        `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
-
-      function openModal() {
-        overlay.classList.add('visible');
-        overlay.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeModal() {
-        overlay.classList.remove('visible');
-        overlay.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        try {
-          localStorage.setItem(DISMISS_KEY, Date.now().toString());
-        } catch (e) { /* storage might be unavailable */ }
-      }
-
-      // Respect cooldown — skip if recently dismissed
-      let canShow = true;
-      try {
-        const lastDismiss = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
-        if (lastDismiss && Date.now() - lastDismiss < DISMISS_COOLDOWN_MS) {
-          canShow = false;
-        }
-      } catch (e) { /* ignore */ }
-
-      if (canShow) {
-        setTimeout(openModal, SHOW_DELAY_MS);
-      }
-
-      // Close handlers
-      closeBtn.addEventListener('click', closeModal);
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay.classList.contains('visible')) closeModal();
-      });
-
-      // Copy link
-      copyBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(SHARE_URL);
-        } catch (e) {
-          urlInput.select();
-          document.execCommand('copy');
-        }
-        copiedMsg.classList.add('visible');
-        copyBtn.textContent = 'Copied!';
-        setTimeout(() => {
-          copiedMsg.classList.remove('visible');
-          copyBtn.textContent = 'Copy';
-        }, 2200);
-      });
-
-      // Optional: pre-select URL when input is focused
-      urlInput.addEventListener('focus', () => urlInput.select());
     })();
   </script>
     <!-- ===== SHARE MODAL ===== -->
