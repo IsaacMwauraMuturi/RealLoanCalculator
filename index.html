@@ -6,18 +6,25 @@
 
   <!-- ===== PRIMARY SEO META ===== -->
   <title>Loan Calculator Kenya (KES) — Free Reducing Balance & Amortization Calculator</title>
-  <meta name="description" content="Free loan calculator for Kenya in KES. Calculate monthly payments, total interest, amortization schedules and upfront bank fees (KCB, Co-op, Equity, NBK) using the reducing balance method. Includes extra payment & lump-sum savings analysis." />
-  <meta name="keywords" content="loan calculator Kenya, KES loan calculator, reducing balance calculator Kenya, amortization schedule Kenya, bank loan calculator KCB Co-op Equity NBK, loan repayment calculator, SACCO loan calculator, extra payment loan savings" />
-  <meta name="author" content="@IsaacMWauraMuturi" />
+  <meta name="description" content="Free loan calculator for Kenya in KES. Calculate monthly payments, total interest, amortization schedules and upfront bank fees (KCB, Co-op, Equity, NBK) using the reducing balance method. Includes 1/3 net salary check, extra payment & lump-sum savings analysis." />
+  <meta name="keywords" content="loan calculator Kenya, KES loan calculator, reducing balance calculator Kenya, amortization schedule Kenya, bank loan calculator KCB Co-op Equity NBK, loan repayment calculator, SACCO loan calculator, 1/3 salary rule Kenya, net pay deduction, extra payment loan savings" />
+  <meta name="author" content="Isaac Mwaura Muturi" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="canonical" href="https://realloancalculator.vercel.app/" />
+
+  <!-- ===== FAVICON & APP ICONS ===== -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
   <!-- ===== OPEN GRAPH (Facebook, LinkedIn, WhatsApp) ===== -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RealLoanCalculator" />
   <meta property="og:title" content="Loan Calculator Kenya (KES) — Free Reducing Balance & Amortization Calculator" />
-  <meta property="og:description" content="Calculate monthly loan payments in KES with reducing balance interest, bank fees, amortization schedule and early repayment savings. Works for KCB, Co-op, Equity, NBK and SACCO loans." />
+  <meta property="og:description" content="Calculate monthly loan payments in KES with reducing balance interest, bank fees, 1/3 salary check, amortization schedule and early repayment savings. Works for KCB, Co-op, Equity, NBK and SACCO loans." />
   <meta property="og:url" content="https://realloancalculator.vercel.app/" />
   <meta property="og:locale" content="en_KE" />
   <meta property="og:image" content="https://realloancalculator.vercel.app/og-image.png" />
@@ -27,16 +34,19 @@
 
   <!-- ===== TWITTER / X CARD ===== -->
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@IsaacMWauraMuturi" />
+  <meta name="twitter:creator" content="@IsaacMWauraMuturi" />
   <meta name="twitter:title" content="Loan Calculator Kenya (KES) — Free Amortization Calculator" />
   <meta name="twitter:description" content="Calculate monthly installments, total interest, bank fees and savings from extra payments for Kenyan bank loans in KES." />
   <meta name="twitter:image" content="https://realloancalculator.vercel.app/og-image.png" />
+  <meta name="twitter:image:alt" content="RealLoanCalculator dashboard preview" />
 
   <!-- ===== GEO / LOCALE SIGNALS ===== -->
   <meta name="geo.region" content="KE" />
   <meta name="geo.placename" content="Kenya" />
   <meta name="language" content="English" />
 
-  <!-- ===== JSON-LD STRUCTURED DATA (SoftwareApplication + FAQ + Breadcrumb) ===== -->
+  <!-- ===== JSON-LD STRUCTURED DATA (WebApplication + FAQPage + Breadcrumb) ===== -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,24 +56,24 @@
         "@id": "https://realloancalculator.vercel.app/#app",
         "name": "RealLoanCalculator",
         "url": "https://realloancalculator.vercel.app/",
-        "description": "Free Kenya loan calculator in KES. Computes reducing balance monthly payments, total interest, amortization schedules and upfront bank fees for KCB, Co-op, Equity, NBK and SACCO loans.",
+        "description": "Free Kenya loan calculator in KES. Computes reducing balance monthly payments, total interest, amortization schedules, upfront bank fees and 1/3 net salary compliance for KCB, Co-op, Equity, NBK and SACCO loans.",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
         "inLanguage": "en-KE",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "KES"
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "Kenya"
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KES" },
+        "areaServed": { "@type": "Country", "name": "Kenya" },
+        "author": {
+          "@type": "Person",
+          "name": "Isaac Mwaura Muturi",
+          "url": "https://github.com/IsaacMwauraMuturi"
         },
         "featureList": [
           "Reducing balance amortization",
           "KES currency formatting",
           "Upfront bank fee calculation",
+          "1/3 net salary affordability check",
+          "Multi-bank comparison",
           "Extra monthly and lump-sum payment savings",
           "Yearly amortization schedule",
           "Interactive charts"
@@ -79,6 +89,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The reducing balance method uses the annuity formula M = P × [ r(1+r)^n ] / [ (1+r)^n − 1 ], where P is the principal, r is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of months. Interest is charged only on the outstanding balance, so the interest portion of each installment falls over time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 1/3 net salary rule in Kenya for loans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the Employment Act (Section 19) and Central Bank of Kenya lending guidelines, total monthly debt service deductions should not exceed one-third (about 33%) of a borrower's statutory net pay. This ensures the borrower retains at least two-thirds of their net salary after all loan deductions."
             }
           },
           {
@@ -111,19 +129,13 @@
         "@type": "BreadcrumbList",
         "@id": "https://realloancalculator.vercel.app/#breadcrumb",
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://realloancalculator.vercel.app/"
-          }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://realloancalculator.vercel.app/" }
         ]
       }
     ]
   }
   </script>
 
-  <!-- ===== STYLES (unchanged from your app) ===== -->
   <style>
     :root {
       --primary: #0f766e;
@@ -191,9 +203,7 @@
       margin-bottom: 24px;
     }
     @media (max-width: 860px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .grid-2 { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--card);
@@ -203,9 +213,7 @@
       box-shadow: var(--shadow);
       transition: box-shadow 0.2s;
     }
-    .card:hover {
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-    }
+    .card:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); }
     .card h2 {
       font-size: 1.15rem;
       font-weight: 600;
@@ -215,12 +223,8 @@
       align-items: center;
       gap: 8px;
     }
-    .card h2 span {
-      color: var(--primary);
-    }
-    .input-group {
-      margin-bottom: 22px;
-    }
+    .card h2 span { color: var(--primary); }
+    .input-group { margin-bottom: 22px; }
     .input-header {
       display: flex;
       justify-content: space-between;
@@ -383,9 +387,7 @@
       justify-content: space-between;
       margin-bottom: 4px;
     }
-    .fee-details .fee-row strong {
-      color: var(--text);
-    }
+    .fee-details .fee-row strong { color: var(--text); }
     .savings-banner {
       background: var(--primary-light);
       border-left: 5px solid var(--success);
@@ -398,12 +400,8 @@
       font-size: 0.9rem;
       color: var(--primary-dark);
     }
-    .savings-banner strong {
-      font-weight: 700;
-    }
-    .charts-section {
-      margin: 24px 0;
-    }
+    .savings-banner strong { font-weight: 700; }
+    .charts-section { margin: 24px 0; }
     .chart-container {
       position: relative;
       width: 100%;
@@ -428,9 +426,7 @@
       align-items: center;
       gap: 6px;
     }
-    .schedule-section {
-      margin-top: 8px;
-    }
+    .schedule-section { margin-top: 8px; }
     .schedule-header {
       display: flex;
       justify-content: space-between;
@@ -478,16 +474,10 @@
       color: var(--muted);
       z-index: 2;
     }
-    th:first-child, td:first-child {
-      text-align: left;
-    }
-    tr:last-child td {
-      border-bottom: none;
-    }
-    .highlight-row {
-      background: var(--primary-light) !important;
-    }
-    /* SEO content section */
+    th:first-child, td:first-child { text-align: left; }
+    tr:last-child td { border-bottom: none; }
+
+    /* SEO content */
     .seo-content {
       margin-top: 40px;
       padding: 32px;
@@ -503,9 +493,7 @@
       margin-bottom: 12px;
       color: var(--text);
     }
-    .seo-content h2:first-of-type {
-      margin-top: 0;
-    }
+    .seo-content h2:first-of-type { margin-top: 0; }
     .seo-content h3 {
       font-size: 1.05rem;
       font-weight: 600;
@@ -523,53 +511,57 @@
       font-size: 0.95rem;
       color: var(--muted);
     }
-    .seo-content li {
-      margin-bottom: 6px;
-    }
-    .seo-content a {
-      color: var(--primary);
-      text-decoration: underline;
-    }
+    .seo-content li { margin-bottom: 6px; }
+    .seo-content a { color: var(--primary); text-decoration: underline; }
     .faq-item {
       border-top: 1px solid var(--border);
       padding-top: 16px;
       margin-top: 16px;
     }
-        /* ===== SHARE MODAL ===== */
-    .share-overlay {
-      position: fixed;
-      inset: 0;
+    .seo-content figure {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .seo-content figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .seo-content figcaption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* Share modal (native dialog) */
+    .share-dialog {
+      border: none;
+      border-radius: 20px;
+      padding: 0;
+      max-width: 420px;
+      width: calc(100% - 32px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      background: var(--card);
+    }
+    .share-dialog::backdrop {
       background: rgba(15, 23, 42, 0.55);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 16px;
-      opacity: 0;
-      transition: opacity 0.35s ease;
     }
-    .share-overlay.visible {
-      display: flex;
-      opacity: 1;
+    .share-dialog[open] { animation: modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes modalIn {
+      from { transform: translateY(16px) scale(0.97); opacity: 0; }
+      to   { transform: translateY(0) scale(1); opacity: 1; }
     }
-    .share-modal {
-      background: var(--card);
-      border-radius: 20px;
-      max-width: 420px;
-      width: 100%;
+    .share-inner {
       padding: 28px 24px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-      position: relative;
-      transform: translateY(16px) scale(0.97);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       text-align: center;
+      position: relative;
     }
-    .share-overlay.visible .share-modal {
-      transform: translateY(0) scale(1);
-    }
-    .share-modal .share-close {
+    .share-close {
       position: absolute;
       top: 12px;
       right: 12px;
@@ -587,24 +579,16 @@
       justify-content: center;
       transition: background 0.15s;
     }
-    .share-modal .share-close:hover {
-      background: var(--border);
-      color: var(--text);
-    }
-    .share-emoji {
-      font-size: 2.6rem;
-      line-height: 1;
-      margin-bottom: 12px;
-      display: block;
-    }
-    .share-modal h3 {
+    .share-close:hover { background: var(--border); color: var(--text); }
+    .share-emoji { font-size: 2.6rem; line-height: 1; margin-bottom: 12px; display: block; }
+    .share-dialog h3 {
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 8px;
       letter-spacing: -0.01em;
     }
-    .share-modal p {
+    .share-dialog p {
       font-size: 0.92rem;
       color: var(--muted);
       margin-bottom: 20px;
@@ -637,16 +621,8 @@
       border-color: var(--primary);
       transform: translateY(-2px);
     }
-    .share-channel svg {
-      width: 26px;
-      height: 26px;
-      display: block;
-    }
-    .share-copy-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
+    .share-channel svg { width: 26px; height: 26px; display: block; }
+    .share-copy-row { display: flex; gap: 8px; margin-top: 4px; }
     .share-copy-row input {
       flex: 1;
       padding: 10px 12px;
@@ -669,9 +645,7 @@
       transition: background 0.15s;
       white-space: nowrap;
     }
-    .share-copy-btn:hover {
-      background: var(--primary-dark);
-    }
+    .share-copy-btn:hover { background: var(--primary-dark); }
     .share-copied-msg {
       font-size: 0.75rem;
       color: var(--success);
@@ -680,20 +654,9 @@
       opacity: 0;
       transition: opacity 0.25s;
     }
-    .share-copied-msg.visible {
-      opacity: 1;
-    }
-    @media (max-width: 420px) {
-      .share-channels {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 6px;
-      }
-      .share-channel {
-        font-size: 0.65rem;
-        padding: 10px 2px;
-      }
-    }
-        /* ===== HEADER ACTIONS ===== */
+    .share-copied-msg.visible { opacity: 1; }
+
+    /* Header actions */
     .header-actions {
       display: flex;
       align-items: center;
@@ -715,17 +678,10 @@
       box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
       transition: background 0.15s, transform 0.15s;
     }
-    .share-trigger-btn:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-    .share-trigger-btn svg {
-      width: 15px;
-      height: 15px;
-      fill: currentColor;
-    }
+    .share-trigger-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .share-trigger-btn svg { width: 15px; height: 15px; fill: currentColor; }
 
-    /* ===== CREDIT FOOTER ===== */
+    /* Author credit */
     .author-credit {
       margin-top: 8px;
       font-size: 0.85rem;
@@ -741,6 +697,122 @@
       color: var(--primary-dark);
       border-bottom-style: solid;
     }
+
+    /* ===== 1/3 SALARY RULE ===== */
+    .salary-check-section {
+      margin-bottom: 24px;
+    }
+    .salary-check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 860px) {
+      .salary-check-grid { grid-template-columns: 1fr; }
+    }
+    .affordability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .affordability-badge.pass { background: #d1fae5; color: #065f46; }
+    .affordability-badge.fail { background: #fee2e2; color: #991b1b; }
+    .affordability-badge.warn { background: #fef3c7; color: #92400e; }
+    .affordability-bar-wrap {
+      background: var(--border);
+      border-radius: 999px;
+      height: 22px;
+      overflow: hidden;
+      margin: 14px 0;
+      position: relative;
+    }
+    .affordability-bar {
+      height: 100%;
+      transition: width 0.3s ease, background 0.3s ease;
+      border-radius: 999px;
+    }
+    .affordability-bar.pass { background: var(--success); }
+    .affordability-bar.warn { background: var(--accent); }
+    .affordability-bar.fail { background: var(--danger); }
+    .affordability-threshold {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--text);
+      opacity: 0.5;
+    }
+    .affordability-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    .affordability-facts .fact-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+    }
+    .affordability-facts .fact-row:last-child { border-bottom: none; }
+
+    /* ===== BANK COMPARISON ===== */
+    .comparison-section { margin-bottom: 24px; }
+    .comparison-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .comparison-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 720px;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    .comparison-table th {
+      background: var(--bg);
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .comparison-table th:first-child,
+    .comparison-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table tr.best-value {
+      background: var(--primary-light);
+    }
+    .comparison-table tr.best-value td:first-child::after {
+      content: " ★";
+      color: var(--accent);
+    }
+    .comparison-table .delta-savings {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
   </style>
 </head>
 <body>
@@ -748,89 +820,79 @@
     <header>
       <div>
         <h1>Loan Calculator Kenya — Reducing Balance &amp; Amortization (KES)</h1>
-        <p>Free Kenya loan calculator in KES. Model monthly repayments, total interest, upfront bank fees and early repayment savings for KCB, Co‑operative Bank, Equity, NBK and SACCO loans.</p>
+        <p>Free Kenya loan calculator in KES. Model monthly repayments, total interest, upfront bank fees, 1/3 net salary compliance and early repayment savings for KCB, Co‑operative Bank, Equity, NBK and SACCO loans.</p>
       </div>
       <div class="header-actions">
         <button class="share-trigger-btn" id="shareTriggerBtn" type="button" aria-label="Share this calculator">
-          <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
           Share
         </button>
         <div class="badge">KES · reducing balance</div>
       </div>
     </header>
 
-    <!-- ===== CALCULATOR (unchanged structure) ===== -->
+    <!-- ===== CALCULATOR ===== -->
     <div class="grid-2">
       <div class="card">
         <h2><span>🔧</span> Loan parameters</h2>
 
         <div class="bank-presets" id="bankPresets">
-          <button class="bank-btn" data-bank="kcb">KCB</button>
-          <button class="bank-btn" data-bank="coop">Co-op</button>
-          <button class="bank-btn" data-bank="equity">Equity</button>
-          <button class="bank-btn" data-bank="nbk">NBK</button>
-          <button class="bank-btn" data-bank="custom">Custom / SACCO</button>
+          <button class="bank-btn" data-bank="kcb" type="button">KCB</button>
+          <button class="bank-btn" data-bank="coop" type="button">Co-op</button>
+          <button class="bank-btn" data-bank="equity" type="button">Equity</button>
+          <button class="bank-btn" data-bank="nbk" type="button">NBK</button>
+          <button class="bank-btn" data-bank="custom" type="button">Custom / SACCO</button>
         </div>
 
         <div class="input-group">
-          <div class="input-header">
-            <label for="principalInput">Loan Principal</label>
-          </div>
+          <div class="input-header"><label for="principalInput">Loan Principal</label></div>
           <div class="input-wrapper">
             <span class="prefix">KES</span>
             <input type="number" id="principalInput" class="has-prefix" value="2000000" min="50000" max="20000000" step="10000" />
           </div>
-          <input type="range" id="principalSlider" value="2000000" min="50000" max="10000000" step="50000" />
+          <input type="range" id="principalSlider" value="2000000" min="50000" max="10000000" step="50000" aria-hidden="true" tabindex="-1" />
         </div>
 
         <div class="input-group">
-          <div class="input-header">
-            <label for="rateInput">Annual interest rate (reducing)</label>
-          </div>
+          <div class="input-header"><label for="rateInput">Annual interest rate (reducing)</label></div>
           <div class="input-wrapper">
             <input type="number" id="rateInput" class="has-suffix" value="15" min="0.5" max="40" step="0.1" />
             <span class="suffix">% p.a.</span>
           </div>
-          <input type="range" id="rateSlider" value="15" min="1" max="30" step="0.25" />
+          <input type="range" id="rateSlider" value="15" min="1" max="30" step="0.25" aria-hidden="true" tabindex="-1" />
         </div>
 
         <div class="input-group">
-          <div class="input-header">
-            <label for="termInput">Repayment period</label>
-          </div>
+          <div class="input-header"><label for="termInput">Repayment period</label></div>
           <div class="input-wrapper">
             <input type="number" id="termInput" class="has-suffix" value="10" min="1" max="25" step="1" />
             <span class="suffix">Years</span>
           </div>
-          <input type="range" id="termSlider" value="10" min="1" max="15" step="1" />
+          <input type="range" id="termSlider" value="10" min="1" max="15" step="1" aria-hidden="true" tabindex="-1" />
         </div>
 
         <div class="input-group">
-          <div class="input-header">
-            <label for="extraInput">Extra monthly principal</label>
-          </div>
+          <div class="input-header"><label for="extraInput">Extra monthly principal</label></div>
           <div class="input-wrapper">
             <span class="prefix">KES</span>
             <input type="number" id="extraInput" class="has-prefix" value="0" min="0" max="1000000" step="500" />
           </div>
-          <input type="range" id="extraSlider" value="0" min="0" max="50000" step="500" />
+          <input type="range" id="extraSlider" value="0" min="0" max="50000" step="500" aria-hidden="true" tabindex="-1" />
         </div>
 
         <div class="input-group" style="margin-bottom: 0;">
-          <div class="input-header">
-            <label for="lumpSumInput">Lump‑sum (optional)</label>
-          </div>
+          <div class="input-header"><label for="lumpSumInput">Lump‑sum (optional)</label></div>
           <div class="input-wrapper">
             <span class="prefix">KES</span>
             <input type="number" id="lumpSumInput" class="has-prefix" value="0" min="0" max="2000000" step="10000" />
           </div>
           <div style="display: flex; gap: 10px; margin-top: 8px;">
             <div style="flex: 1;">
-              <label style="font-size:0.75rem; color: var(--muted);">Month #</label>
+              <label for="lumpMonthInput" style="font-size:0.75rem; color: var(--muted); display:block; margin-bottom:4px;">Month #</label>
               <input type="number" id="lumpMonthInput" value="12" min="1" max="300" step="1" style="padding:8px 12px; font-size:0.9rem;" />
             </div>
             <div style="flex: 1;">
-              <label style="font-size:0.75rem; color: var(--muted);">Fee mode</label>
+              <label for="feeModeSelect" style="font-size:0.75rem; color: var(--muted); display:block; margin-bottom:4px;">Fee mode</label>
               <select id="feeModeSelect" style="width:100%; padding:8px 12px; border-radius:10px; border:1.5px solid var(--border); font-size:0.9rem; font-weight:500; background:#fff;">
                 <option value="deduct">Deduct from payout</option>
                 <option value="capitalize">Capitalize into loan</option>
@@ -891,10 +953,89 @@
       </div>
     </div>
 
+    <!-- ===== 1/3 NET SALARY CHECK ===== -->
+    <section class="card salary-check-section" aria-labelledby="salary-check-heading">
+      <h2 id="salary-check-heading"><span>💼</span> 1/3 Net Salary Rule Check</h2>
+      <div class="salary-check-grid">
+        <div>
+          <div class="input-group" style="margin-bottom: 16px;">
+            <div class="input-header">
+              <label for="netSalaryInput">Monthly net salary (after tax &amp; statutory deductions)</label>
+            </div>
+            <div class="input-wrapper">
+              <span class="prefix">KES</span>
+              <input type="number" id="netSalaryInput" class="has-prefix" value="150000" min="0" max="5000000" step="1000" />
+            </div>
+          </div>
+          <div class="input-group" style="margin-bottom: 0;">
+            <div class="input-header">
+              <label for="existingDebtInput">Existing monthly debt obligations (other loans)</label>
+            </div>
+            <div class="input-wrapper">
+              <span class="prefix">KES</span>
+              <input type="number" id="existingDebtInput" class="has-prefix" value="0" min="0" max="5000000" step="500" />
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--muted);">Compliance status</span>
+            <span class="affordability-badge pass" id="affordabilityBadge">✓ Within limit</span>
+          </div>
+          <div class="affordability-bar-wrap" aria-hidden="true">
+            <div class="affordability-bar pass" id="affordabilityBar" style="width: 0%;"></div>
+            <div class="affordability-threshold" style="left: 33.33%;" title="33.3% statutory threshold"></div>
+          </div>
+          <div class="affordability-facts">
+            <div class="fact-row">
+              <span>Total monthly debt service</span>
+              <span id="totalDebtService">KES 0</span>
+            </div>
+            <div class="fact-row">
+              <span>Debt-to-net-pay ratio</span>
+              <span id="debtRatio">0.0%</span>
+            </div>
+            <div class="fact-row">
+              <span>Max allowable installment (33.3%)</span>
+              <span id="maxAllowable">KES 0</span>
+            </div>
+            <div class="fact-row" id="headroomRow">
+              <span>Headroom / excess</span>
+              <span id="headroom">KES 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BANK COMPARISON ===== -->
+    <section class="card comparison-section" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading"><span>🏦</span> Compare lenders for this loan</h2>
+      <p class="comparison-note">
+        Same principal (<span id="comparisonPrincipal">KES 2,000,000</span>) and repayment period (<span id="comparisonTerm">10</span> years). Rates and fees reflect typical benchmarks — confirm actual terms with each lender.
+      </p>
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Lender</th>
+              <th>Rate (% p.a.)</th>
+              <th>Monthly installment</th>
+              <th>Total interest</th>
+              <th>Total upfront fees</th>
+              <th>Total cost</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== CHART ===== -->
     <div class="card charts-section">
       <h2><span>📈</span> Yearly principal vs interest</h2>
       <div class="chart-container">
-        <canvas id="loanChart" aria-label="Yearly principal and interest bar chart"></canvas>
+        <canvas id="loanChart" aria-label="Yearly principal and interest bar chart" role="img"></canvas>
       </div>
       <div class="chart-legend">
         <span><span class="dot" style="background: var(--primary); width:12px; height:12px;"></span> Principal</span>
@@ -902,10 +1043,11 @@
       </div>
     </div>
 
+    <!-- ===== SCHEDULE ===== -->
     <div class="card schedule-section">
       <div class="schedule-header">
         <h3>📋 Yearly amortization schedule</h3>
-        <button class="toggle-btn" id="toggleScheduleBtn">Hide schedule</button>
+        <button class="toggle-btn" id="toggleScheduleBtn" type="button">Hide schedule</button>
       </div>
       <div class="table-wrapper" id="scheduleWrapper">
         <table>
@@ -923,7 +1065,7 @@
       </div>
     </div>
 
-    <!-- ===== SEO ON-PAGE CONTENT ===== -->
+    <!-- ===== SEO CONTENT ===== -->
     <section class="seo-content" aria-labelledby="about-calculator">
       <h2 id="about-calculator">About this Kenya loan calculator</h2>
       <p>
@@ -933,15 +1075,23 @@
         Unlike a basic installment calculator, this tool also models the <strong>upfront costs charged by Kenyan lenders</strong>, including the processing/appraisal fee, the 20% excise duty on bank fees, and credit life insurance. You can choose whether these fees are <em>deducted from your payout</em> or <em>capitalized into the loan</em>, giving you a realistic picture of the cash you actually receive.
       </p>
 
+      <figure>
+        <img src="/images/reducing-balance-explainer.png" alt="Diagram showing reducing balance amortization where principal portion increases and interest portion decreases over the loan term" loading="lazy" width="800" height="400" />
+        <figcaption>Figure 1: How principal and interest portions shift over a reducing balance loan.</figcaption>
+      </figure>
+
       <h2>How the reducing balance formula works</h2>
-      <p>
-        The base monthly installment <strong>M</strong> is computed with the standard annuity formula:
-      </p>
+      <p>The base monthly installment <strong>M</strong> is computed with the standard annuity formula:</p>
       <p style="font-family: monospace; background: var(--bg); padding: 12px 16px; border-radius: 8px; color: var(--text);">
         M = P × [ r(1+r)<sup>n</sup> ] ÷ [ (1+r)<sup>n</sup> − 1 ]
       </p>
       <p>
         Where <strong>P</strong> is the financed principal, <strong>r</strong> is the monthly interest rate (annual rate ÷ 12 ÷ 100) and <strong>n</strong> is the number of monthly installments (years × 12). Because interest is charged only on the outstanding balance, the interest portion of each installment declines over time — which is why the reducing balance method is cheaper than the flat‑rate method for the same headline rate.
+      </p>
+
+      <h2>The 1/3 net salary rule in Kenya</h2>
+      <p>
+        Under the <strong>Employment Act (Section 19)</strong> and Central Bank of Kenya lending guidelines, total monthly debt service deductions should not exceed one‑third (about 33.3%) of a borrower's statutory net pay. This protects borrowers from over‑indebtedness and preserves a statutory minimum retention. The calculator's <em>1/3 net salary check</em> compares your proposed installment plus existing obligations against this 33.3% ceiling and shows the ratio, the maximum allowable installment, and any headroom or excess.
       </p>
 
       <h2>What upfront costs should I budget for?</h2>
@@ -951,20 +1101,32 @@
         <li><strong>Excise duty on fees</strong> — 20% of the processing fee (KES 8,000 – KES 12,000).</li>
         <li><strong>Credit life insurance</strong> — typically 0.5%–1% per year of the loan balance.</li>
       </ul>
-      <p>
-        These charges are itemised in the “Upfront fees” panel of the calculator and included in the total cost comparison.
-      </p>
+      <p>These charges are itemised in the “Upfront fees” panel of the calculator and included in the total cost comparison.</p>
+
+      <figure>
+        <img src="/images/bank-fees-breakdown.png" alt="Breakdown of Kenyan bank loan upfront fees including processing fee, excise duty and credit life insurance" loading="lazy" width="800" height="400" />
+        <figcaption>Figure 2: Typical upfront fees on a Kenyan bank loan.</figcaption>
+      </figure>
 
       <h2>Using extra payments to save on interest</h2>
       <p>
         Adding an <strong>extra monthly principal</strong> amount or a <strong>one‑time lump sum</strong> reduces your outstanding balance faster, lowering the interest charged each month. The calculator automatically compares your accelerated scenario with the baseline schedule and reports the <strong>interest saved</strong> and <strong>months saved</strong> in the savings banner and KPI cards.
       </p>
 
+      <figure>
+        <img src="/images/savings-comparison.png" alt="Chart comparing baseline loan cost with accelerated repayment showing interest savings" loading="lazy" width="800" height="400" />
+        <figcaption>Figure 3: Interest savings from an accelerated repayment plan.</figcaption>
+      </figure>
+
       <h2 id="faq">Frequently asked questions</h2>
 
       <div class="faq-item">
         <h3>How is a loan calculated in Kenya using the reducing balance method?</h3>
         <p>Interest is charged only on the outstanding balance using the annuity formula above. Each monthly installment is fixed, but the interest portion falls and the principal portion rises over time, so the loan is cheaper overall than a flat‑rate loan with the same headline rate.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the 1/3 net salary rule in Kenya for loans?</h3>
+        <p>Under the Employment Act (Section 19) and Central Bank of Kenya lending guidelines, total monthly debt service deductions should not exceed one‑third (about 33.3%) of a borrower's statutory net pay. The calculator's salary check automatically compares your proposed installment against this ceiling.</p>
       </div>
       <div class="faq-item">
         <h3>What upfront fees should I budget for on a Kenyan bank loan?</h3>
@@ -993,102 +1155,123 @@
       </p>
     </footer>
   </div>
-    <script>
-    // ===== SHARE PROMPT (fixed + button-triggered) =====
+
+  <!-- ===== SHARE DIALOG (native <dialog>) ===== -->
+  <dialog class="share-dialog" id="shareDialog" aria-labelledby="shareModalTitle">
+    <div class="share-inner">
+      <button class="share-close" id="shareCloseBtn" type="button" aria-label="Close share dialog">✕</button>
+      <span class="share-emoji" aria-hidden="true">💚</span>
+      <h3 id="shareModalTitle">Share with your loved ones</h3>
+      <p>Help a friend or family member save thousands of shillings on their next loan. It takes just a second.</p>
+
+      <div class="share-channels">
+        <a class="share-channel" id="shareWhatsApp" href="#" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
+          <svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+        <a class="share-channel" id="shareTwitter" href="#" target="_blank" rel="noopener" aria-label="Share on X">
+          <svg viewBox="0 0 24 24" fill="#000000" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X
+        </a>
+        <a class="share-channel" id="shareFacebook" href="#" target="_blank" rel="noopener" aria-label="Share on Facebook">
+          <svg viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a class="share-channel" id="shareTelegram" href="#" target="_blank" rel="noopener" aria-label="Share on Telegram">
+          <svg viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Telegram
+        </a>
+      </div>
+
+      <div class="share-copy-row">
+        <input type="text" id="shareUrlInput" readonly value="https://realloancalculator.vercel.app/" aria-label="Share URL" />
+        <button class="share-copy-btn" id="shareCopyBtn" type="button">Copy</button>
+      </div>
+      <div class="share-copied-msg" id="shareCopiedMsg" aria-live="polite">✓ Link copied — paste it anywhere!</div>
+    </div>
+  </dialog>
+
+  <!-- ===== SHARE SCRIPT ===== -->
+  <script>
     (function () {
       'use strict';
-
       const SHARE_URL = 'https://realloancalculator.vercel.app/';
       const SHARE_TEXT = 'Check out this free Kenya loan calculator — it reveals the real cost of borrowing including bank fees. Saved me thousands!';
-      const SHOW_DELAY_MS = 12000;                                  // 12 s after load
+      const SHOW_DELAY_MS = 12000;
       const DISMISS_KEY = 'rlc_share_dismissed_at';
-      const DISMISS_COOLDOWN_MS = 1000 * 60 * 60 * 24 * 7;          // 7 days
+      const DISMISS_COOLDOWN_MS = 1000 * 60 * 60 * 24 * 7;
 
       function init() {
-        const overlay   = document.getElementById('shareOverlay');
-        const closeBtn  = document.getElementById('shareCloseBtn');
-        const copyBtn   = document.getElementById('shareCopyBtn');
-        const urlInput  = document.getElementById('shareUrlInput');
+        const dialog = document.getElementById('shareDialog');
+        const closeBtn = document.getElementById('shareCloseBtn');
+        const copyBtn = document.getElementById('shareCopyBtn');
+        const urlInput = document.getElementById('shareUrlInput');
         const copiedMsg = document.getElementById('shareCopiedMsg');
         const triggerBtn = document.getElementById('shareTriggerBtn');
 
-        if (!overlay) { console.warn('[Share] Overlay not found'); return; }
+        if (!dialog) return;
 
-        // ---- test helper: visit ?reset to clear dismissal ----
         try {
           if (new URLSearchParams(location.search).has('reset')) {
             localStorage.removeItem(DISMISS_KEY);
-            console.info('[Share] Dismissal reset via ?reset');
           }
         } catch (e) {}
 
-        // ---- build share links ----
-        const eUrl  = encodeURIComponent(SHARE_URL);
+        const eUrl = encodeURIComponent(SHARE_URL);
         const eText = encodeURIComponent(SHARE_TEXT);
-
-        const wa  = document.getElementById('shareWhatsApp');
-        const tw  = document.getElementById('shareTwitter');
-        const fb  = document.getElementById('shareFacebook');
-        const tg  = document.getElementById('shareTelegram');
-
+        const wa = document.getElementById('shareWhatsApp');
+        const tw = document.getElementById('shareTwitter');
+        const fb = document.getElementById('shareFacebook');
+        const tg = document.getElementById('shareTelegram');
         if (wa) wa.href = `https://wa.me/?text=${eText}%20${eUrl}`;
         if (tw) tw.href = `https://twitter.com/intent/tweet?text=${eText}&url=${eUrl}`;
         if (fb) fb.href = `https://www.facebook.com/sharer/sharer.php?u=${eUrl}`;
         if (tg) tg.href = `https://t.me/share/url?url=${eUrl}&text=${eText}`;
 
-        // ---- open / close ----
         function openModal() {
-          overlay.classList.add('visible');
-          overlay.setAttribute('aria-hidden', 'false');
+          if (typeof dialog.showModal === 'function') {
+            if (!dialog.open) dialog.showModal();
+          } else {
+            dialog.setAttribute('open', '');
+          }
           document.body.style.overflow = 'hidden';
-          console.info('[Share] Modal opened');
         }
         function closeModal(persistDismiss) {
-          overlay.classList.remove('visible');
-          overlay.setAttribute('aria-hidden', 'true');
+          if (dialog.open && typeof dialog.close === 'function') {
+            dialog.close();
+          } else {
+            dialog.removeAttribute('open');
+          }
           document.body.style.overflow = '';
           if (persistDismiss !== false) {
             try { localStorage.setItem(DISMISS_KEY, Date.now().toString()); } catch (e) {}
           }
         }
 
-        // ---- manual trigger (header button) ----
-        if (triggerBtn) {
-          triggerBtn.addEventListener('click', openModal);
-        } else {
-          console.warn('[Share] Trigger button not found');
-        }
+        if (triggerBtn) triggerBtn.addEventListener('click', openModal);
 
-        // ---- auto-prompt after delay (respect cooldown) ----
         let recentlyDismissed = false;
         try {
           const ts = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
           if (ts && Date.now() - ts < DISMISS_COOLDOWN_MS) recentlyDismissed = true;
         } catch (e) {}
+        if (!recentlyDismissed) setTimeout(openModal, SHOW_DELAY_MS);
 
-        if (!recentlyDismissed) {
-          setTimeout(openModal, SHOW_DELAY_MS);
-        } else {
-          console.info('[Share] Auto-prompt suppressed (recently dismissed). Add ?reset to URL to test.');
-        }
-
-        // ---- close handlers ----
         closeBtn.addEventListener('click', () => closeModal());
-        overlay.addEventListener('click', (e) => {
-          if (e.target === overlay) closeModal();
+        dialog.addEventListener('click', (e) => {
+          const rect = dialog.getBoundingClientRect();
+          const inDialog = e.clientX >= rect.left && e.clientX <= rect.right &&
+                           e.clientY >= rect.top && e.clientY <= rect.bottom;
+          if (!inDialog) closeModal();
         });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && overlay.classList.contains('visible')) closeModal();
+        dialog.addEventListener('close', () => {
+          document.body.style.overflow = '';
+          try { localStorage.setItem(DISMISS_KEY, Date.now().toString()); } catch (e) {}
         });
 
-        // ---- copy button ----
         copyBtn.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(SHARE_URL);
-          } catch (e) {
-            urlInput.select();
-            document.execCommand('copy');
-          }
+          try { await navigator.clipboard.writeText(SHARE_URL); }
+          catch (e) { urlInput.select(); document.execCommand('copy'); }
           copiedMsg.classList.add('visible');
           copyBtn.textContent = 'Copied!';
           setTimeout(() => {
@@ -1100,24 +1283,22 @@
         urlInput.addEventListener('focus', () => urlInput.select());
       }
 
-      // Run once DOM is ready
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
     })();
   </script>
 
-  <!-- ===== SCRIPT (unchanged logic) ===== -->
+  <!-- ===== MAIN CALCULATOR SCRIPT ===== -->
   <script>
-    (function() {
+    (function () {
+      'use strict';
+
       const BANK_PRESETS = {
-        kcb:    { rate: 14.5, maxTerm: 12, appraisal: 0.025, insurance: 0.006 },
-        coop:   { rate: 13.8, maxTerm: 10, appraisal: 0.022, insurance: 0.005 },
-        equity: { rate: 15.2, maxTerm: 12, appraisal: 0.028, insurance: 0.007 },
-        nbk:    { rate: 14.0, maxTerm: 10, appraisal: 0.020, insurance: 0.005 },
-        custom: { rate: 15.0, maxTerm: 15, appraisal: 0.025, insurance: 0.006 }
+        kcb:    { name: 'KCB',             rate: 14.5, maxTerm: 12, appraisal: 0.025, insurance: 0.006 },
+        coop:   { name: 'Co-operative',    rate: 13.8, maxTerm: 10, appraisal: 0.022, insurance: 0.005 },
+        equity: { name: 'Equity',          rate: 15.2, maxTerm: 12, appraisal: 0.028, insurance: 0.007 },
+        nbk:    { name: 'NBK',             rate: 14.0, maxTerm: 10, appraisal: 0.020, insurance: 0.005 },
+        custom: { name: 'Custom / SACCO',  rate: 15.0, maxTerm: 15, appraisal: 0.025, insurance: 0.006 }
       };
 
       const el = {
@@ -1153,18 +1334,29 @@
         savingsBanner: document.getElementById('savingsBanner'),
         bannerSaved: document.getElementById('bannerSaved'),
         bannerMonths: document.getElementById('bannerMonths'),
-        chartCanvas: document.getElementById('loanChart')
+        chartCanvas: document.getElementById('loanChart'),
+        netSalaryInput: document.getElementById('netSalaryInput'),
+        existingDebtInput: document.getElementById('existingDebtInput'),
+        affordabilityBadge: document.getElementById('affordabilityBadge'),
+        affordabilityBar: document.getElementById('affordabilityBar'),
+        totalDebtService: document.getElementById('totalDebtService'),
+        debtRatio: document.getElementById('debtRatio'),
+        maxAllowable: document.getElementById('maxAllowable'),
+        headroom: document.getElementById('headroom'),
+        headroomRow: document.getElementById('headroomRow'),
+        comparisonBody: document.getElementById('comparisonBody'),
+        comparisonPrincipal: document.getElementById('comparisonPrincipal'),
+        comparisonTerm: document.getElementById('comparisonTerm')
       };
 
       let currentBank = 'custom';
-      let feeMode = 'deduct';
-
       const formatKES = (num) => 'KES ' + Math.round(num).toLocaleString('en-KE');
+      const formatPct = (num) => (num * 100).toFixed(1) + '%';
 
       function simulateLoan(P, annualRate, years, extraMonthly, lumpSum, lumpMonth) {
         const r = annualRate / 100 / 12;
         const n = Math.round(years * 12);
-        let baseMonthly = 0;
+        let baseMonthly;
         if (r === 0) {
           baseMonthly = P / n;
         } else {
@@ -1184,19 +1376,13 @@
           monthsElapsed++;
           const interestForMonth = balance * r;
           let principalForMonth = (baseMonthly - interestForMonth) + extraMonthly;
-          if (monthsElapsed === lumpMonth && lumpSum > 0) {
-            principalForMonth += lumpSum;
-          }
-          if (principalForMonth > balance) {
-            principalForMonth = balance;
-          }
+          if (monthsElapsed === lumpMonth && lumpSum > 0) principalForMonth += lumpSum;
+          if (principalForMonth > balance) principalForMonth = balance;
           balance -= principalForMonth;
           if (balance < 0) balance = 0;
-
           totalInterest += interestForMonth;
           yearPrincipal += principalForMonth;
           yearInterest += interestForMonth;
-
           if (monthsElapsed % 12 === 0 || balance <= 0.01) {
             yearlyData.push({
               year: Math.ceil(monthsElapsed / 12),
@@ -1209,38 +1395,172 @@
             yearInterest = 0;
           }
         }
-        return {
-          baseMonthly,
-          totalInterest,
-          monthsElapsed,
-          yearlyData,
-          totalPaid: P + totalInterest
+        return { baseMonthly, totalInterest, monthsElapsed, yearlyData, totalPaid: P + totalInterest };
+      }
+
+      function drawChart(yearlyData) {
+        const canvas = el.chartCanvas;
+        const ctx = canvas.getContext('2d');
+        const container = canvas.parentElement;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = container.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+        if (!yearlyData || yearlyData.length === 0) return;
+        const padding = { top: 20, right: 20, bottom: 40, left: 60 };
+        const chartW = width - padding.left - padding.right;
+        const chartH = height - padding.top - padding.bottom;
+        let maxVal = 0;
+        yearlyData.forEach(d => { maxVal = Math.max(maxVal, d.principalPaid, d.interestPaid); });
+        maxVal = maxVal * 1.12;
+        if (maxVal <= 0) return;
+        const ySteps = 5;
+        ctx.font = '10px -apple-system, sans-serif';
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i <= ySteps; i++) {
+          const yVal = (maxVal / ySteps) * i;
+          const y = padding.top + chartH - (yVal / maxVal) * chartH;
+          ctx.beginPath();
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 0.8;
+          ctx.moveTo(padding.left, y);
+          ctx.lineTo(width - padding.right, y);
+          ctx.stroke();
+          let label;
+          if (yVal >= 1e6) label = (yVal / 1e6).toFixed(1) + 'M';
+          else if (yVal >= 1e3) label = (yVal / 1e3).toFixed(0) + 'k';
+          else label = yVal.toFixed(0);
+          ctx.fillText(label, padding.left - 8, y);
+        }
+        const barGroupWidth = chartW / yearlyData.length;
+        const barWidth = Math.min(22, barGroupWidth * 0.35);
+        const gap = 2;
+        yearlyData.forEach((d, idx) => {
+          const groupX = padding.left + idx * barGroupWidth + barGroupWidth / 2;
+          const pHeight = (d.principalPaid / maxVal) * chartH;
+          const pX = groupX - barWidth - gap / 2;
+          const pY = padding.top + chartH - pHeight;
+          ctx.fillStyle = '#0f766e';
+          ctx.beginPath();
+          if (ctx.roundRect) { ctx.roundRect(pX, pY, barWidth, pHeight, 3); } else { ctx.rect(pX, pY, barWidth, pHeight); }
+          ctx.fill();
+          const iHeight = (d.interestPaid / maxVal) * chartH;
+          const iX = groupX + gap / 2;
+          const iY = padding.top + chartH - iHeight;
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          if (ctx.roundRect) { ctx.roundRect(iX, iY, barWidth, iHeight, 3); } else { ctx.rect(iX, iY, barWidth, iHeight); }
+          ctx.fill();
+          ctx.fillStyle = '#64748b';
+          ctx.font = '10px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('Y' + d.year, groupX, padding.top + chartH + 8);
+        });
+        ctx.beginPath();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.moveTo(padding.left, padding.top);
+        ctx.lineTo(padding.left, padding.top + chartH);
+        ctx.lineTo(width - padding.right, padding.top + chartH);
+        ctx.stroke();
+      }
+
+      if (!CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+          if (w < 2 * r) r = w / 2;
+          if (h < 2 * r) r = h / 2;
+          this.moveTo(x + r, y);
+          this.lineTo(x + w - r, y);
+          this.quadraticCurveTo(x + w, y, x + w, y + r);
+          this.lineTo(x + w, y + h - r);
+          this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          this.lineTo(x + r, y + h);
+          this.quadraticCurveTo(x, y + h, x, y + h - r);
+          this.lineTo(x, y + r);
+          this.quadraticCurveTo(x, y, x + r, y);
+          return this;
         };
       }
 
+      function renderComparison(principal, years) {
+        const rows = Object.entries(BANK_PRESETS).map(([key, p]) => {
+          const sim = simulateLoan(principal, p.rate, Math.min(years, p.maxTerm), 0, 0, 0);
+          const upfront = principal * (p.appraisal + p.appraisal * 0.20 + p.insurance);
+          const totalCost = sim.totalPaid + upfront;
+          return { key, name: p.name, rate: p.rate, monthly: sim.baseMonthly, interest: sim.totalInterest, upfront, totalCost };
+        });
+        const minCost = Math.min(...rows.map(r => r.totalCost));
+        rows.sort((a, b) => a.totalCost - b.totalCost);
+        el.comparisonBody.innerHTML = rows.map(r => {
+          const isBest = r.totalCost === minCost;
+          const delta = r.totalCost - minCost;
+          return `
+            <tr class="${isBest ? 'best-value' : ''}">
+              <td>${r.name}</td>
+              <td>${r.rate.toFixed(2)}%</td>
+              <td>${formatKES(r.monthly)}</td>
+              <td>${formatKES(r.interest)}</td>
+              <td>${formatKES(r.upfront)}</td>
+              <td>${formatKES(r.totalCost)}${delta > 0 ? `<br><span class="delta-savings">+${formatKES(delta)} vs best</span>` : '<br><span style="font-size:0.78rem;color:var(--success);font-weight:700;">Lowest total cost</span>'}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      function updateSalaryCheck(monthlyInstallment) {
+        const netSalary = Math.max(0, parseFloat(el.netSalaryInput.value) || 0);
+        const existingDebt = Math.max(0, parseFloat(el.existingDebtInput.value) || 0);
+        const totalDebt = existingDebt + monthlyInstallment;
+        const ratio = netSalary > 0 ? totalDebt / netSalary : 0;
+        const maxAllowable = netSalary / 3;
+        const headroom = maxAllowable - totalDebt;
+
+        el.totalDebtService.textContent = formatKES(totalDebt);
+        el.debtRatio.textContent = formatPct(ratio);
+        el.maxAllowable.textContent = formatKES(maxAllowable);
+        el.headroom.textContent = formatKES(Math.abs(headroom));
+        el.headroomRow.querySelector('span:first-child').textContent = headroom >= 0 ? 'Headroom' : 'Excess over limit';
+        el.headroom.style.color = headroom >= 0 ? 'var(--success)' : 'var(--danger)';
+
+        let cls = 'pass';
+        let label = '✓ Within limit';
+        if (ratio > 1/3 && ratio <= 0.45) { cls = 'warn'; label = '⚠ Tight — review'; }
+        else if (ratio > 0.45) { cls = 'fail'; label = '✗ Over 1/3 limit'; }
+        if (netSalary === 0) { cls = 'warn'; label = 'Enter net salary'; }
+
+        el.affordabilityBadge.className = 'affordability-badge ' + cls;
+        el.affordabilityBadge.textContent = label;
+        el.affordabilityBar.className = 'affordability-bar ' + cls;
+        el.affordabilityBar.style.width = Math.min(100, ratio * 100) + '%';
+      }
+
       function calculateLoan() {
-        let requestedPrincipal = Math.max(0, parseFloat(el.principalInput.value) || 0);
-        let annualRate = Math.max(0.1, Math.min(40, parseFloat(el.rateInput.value) || 0));
-        let years = Math.max(1, Math.min(25, parseFloat(el.termInput.value) || 1));
-        let extraMonthly = Math.max(0, parseFloat(el.extraInput.value) || 0);
-        let lumpSum = Math.max(0, parseFloat(el.lumpSumInput.value) || 0);
-        let lumpMonth = Math.max(1, Math.min(300, parseInt(el.lumpMonthInput.value) || 1));
-        feeMode = el.feeModeSelect.value;
+        const requestedPrincipal = Math.max(0, parseFloat(el.principalInput.value) || 0);
+        const annualRate = Math.max(0.1, Math.min(40, parseFloat(el.rateInput.value) || 0));
+        const years = Math.max(1, Math.min(25, parseFloat(el.termInput.value) || 1));
+        const extraMonthly = Math.max(0, parseFloat(el.extraInput.value) || 0);
+        const lumpSum = Math.max(0, parseFloat(el.lumpSumInput.value) || 0);
+        const lumpMonth = Math.max(1, Math.min(300, parseInt(el.lumpMonthInput.value) || 1));
+        const feeMode = el.feeModeSelect.value;
 
         const preset = BANK_PRESETS[currentBank] || BANK_PRESETS.custom;
-        const appraisalPct = preset.appraisal;
-        const insurancePct = preset.insurance;
-
-        const appraisalFee = requestedPrincipal * appraisalPct;
+        const appraisalFee = requestedPrincipal * preset.appraisal;
         const exciseDuty = appraisalFee * 0.20;
-        const insuranceFee = requestedPrincipal * insurancePct;
+        const insuranceFee = requestedPrincipal * preset.insurance;
         const totalUpfront = appraisalFee + exciseDuty + insuranceFee;
 
         let P, netDisbursed;
         if (feeMode === 'deduct') {
           P = requestedPrincipal;
-          netDisbursed = requestedPrincipal - totalUpfront;
-          if (netDisbursed < 0) netDisbursed = 0;
+          netDisbursed = Math.max(0, requestedPrincipal - totalUpfront);
         } else {
           P = requestedPrincipal + totalUpfront;
           netDisbursed = requestedPrincipal;
@@ -1288,8 +1608,7 @@
         el.principalBar.style.width = `${Math.min(100, principalPct)}%`;
         el.interestBar.style.width = `${Math.min(100, interestPct)}%`;
 
-        const yearlyData = accelerated.yearlyData;
-        el.scheduleBody.innerHTML = yearlyData.map(row => `
+        el.scheduleBody.innerHTML = accelerated.yearlyData.map(row => `
           <tr>
             <td>Year ${row.year}</td>
             <td>${formatKES(row.principalPaid)}</td>
@@ -1299,120 +1618,24 @@
           </tr>
         `).join('');
 
-        drawChart(yearlyData);
-      }
+        el.comparisonPrincipal.textContent = formatKES(requestedPrincipal);
+        el.comparisonTerm.textContent = years;
 
-      function drawChart(yearlyData) {
-        const canvas = el.chartCanvas;
-        const ctx = canvas.getContext('2d');
-        const container = canvas.parentElement;
-        const dpr = window.devicePixelRatio || 1;
-        const rect = container.getBoundingClientRect();
-        const width = rect.width;
-        const height = rect.height;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        canvas.style.width = width + 'px';
-        canvas.style.height = height + 'px';
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, width, height);
-        if (!yearlyData || yearlyData.length === 0) return;
-        const padding = { top: 20, right: 20, bottom: 40, left: 60 };
-        const chartW = width - padding.left - padding.right;
-        const chartH = height - padding.top - padding.bottom;
-        let maxVal = 0;
-        yearlyData.forEach(d => {
-          maxVal = Math.max(maxVal, d.principalPaid, d.interestPaid);
-        });
-        maxVal = maxVal * 1.12;
-        if (maxVal <= 0) return;
-        const ySteps = 5;
-        ctx.font = '10px -apple-system, sans-serif';
-        ctx.fillStyle = '#64748b';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        for (let i = 0; i <= ySteps; i++) {
-          const yVal = (maxVal / ySteps) * i;
-          const y = padding.top + chartH - (yVal / maxVal) * chartH;
-          ctx.beginPath();
-          ctx.strokeStyle = '#e2e8f0';
-          ctx.lineWidth = 0.8;
-          ctx.moveTo(padding.left, y);
-          ctx.lineTo(width - padding.right, y);
-          ctx.stroke();
-          let label;
-          if (yVal >= 1e6) label = (yVal / 1e6).toFixed(1) + 'M';
-          else if (yVal >= 1e3) label = (yVal / 1e3).toFixed(0) + 'k';
-          else label = yVal.toFixed(0);
-          ctx.fillText(label, padding.left - 8, y);
-        }
-        const barGroupWidth = chartW / yearlyData.length;
-        const barWidth = Math.min(22, barGroupWidth * 0.35);
-        const gap = 2;
-        yearlyData.forEach((d, idx) => {
-          const groupX = padding.left + idx * barGroupWidth + barGroupWidth / 2;
-          const pHeight = (d.principalPaid / maxVal) * chartH;
-          const pX = groupX - barWidth - gap/2;
-          const pY = padding.top + chartH - pHeight;
-          ctx.fillStyle = '#0f766e';
-          ctx.beginPath();
-          ctx.roundRect(pX, pY, barWidth, pHeight, 3);
-          ctx.fill();
-          const iHeight = (d.interestPaid / maxVal) * chartH;
-          const iX = groupX + gap/2;
-          const iY = padding.top + chartH - iHeight;
-          ctx.fillStyle = '#f59e0b';
-          ctx.beginPath();
-          ctx.roundRect(iX, iY, barWidth, iHeight, 3);
-          ctx.fill();
-          ctx.fillStyle = '#64748b';
-          ctx.font = '10px -apple-system, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-          ctx.fillText('Y' + d.year, groupX, padding.top + chartH + 8);
-        });
-        ctx.beginPath();
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 1;
-        ctx.moveTo(padding.left, padding.top);
-        ctx.lineTo(padding.left, padding.top + chartH);
-        ctx.lineTo(width - padding.right, padding.top + chartH);
-        ctx.stroke();
-      }
-
-      if (!CanvasRenderingContext2D.prototype.roundRect) {
-        CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
-          if (w < 2 * r) r = w / 2;
-          if (h < 2 * r) r = h / 2;
-          this.moveTo(x + r, y);
-          this.lineTo(x + w - r, y);
-          this.quadraticCurveTo(x + w, y, x + w, y + r);
-          this.lineTo(x + w, y + h - r);
-          this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-          this.lineTo(x + r, y + h);
-          this.quadraticCurveTo(x, y + h, x, y + h - r);
-          this.lineTo(x, y + r);
-          this.quadraticCurveTo(x, y, x + r, y);
-          return this;
-        };
+        updateSalaryCheck(displayMonthly);
+        renderComparison(requestedPrincipal, years);
+        drawChart(accelerated.yearlyData);
       }
 
       function syncPair(input, slider) {
-        input.addEventListener('input', () => {
-          slider.value = input.value;
-          calculateLoan();
-        });
-        slider.addEventListener('input', () => {
-          input.value = slider.value;
-          calculateLoan();
-        });
+        input.addEventListener('input', () => { slider.value = input.value; calculateLoan(); });
+        slider.addEventListener('input', () => { input.value = slider.value; calculateLoan(); });
       }
       syncPair(el.principalInput, el.principalSlider);
       syncPair(el.rateInput, el.rateSlider);
       syncPair(el.termInput, el.termSlider);
       syncPair(el.extraInput, el.extraSlider);
 
-      [el.lumpSumInput, el.lumpMonthInput, el.feeModeSelect].forEach(inp => {
+      [el.lumpSumInput, el.lumpMonthInput, el.feeModeSelect, el.netSalaryInput, el.existingDebtInput].forEach(inp => {
         inp.addEventListener('input', calculateLoan);
         inp.addEventListener('change', calculateLoan);
       });
@@ -1447,53 +1670,21 @@
 
       document.querySelector('.bank-btn[data-bank="custom"]').classList.add('active');
 
+      let resizeTimer;
       window.addEventListener('resize', () => {
-        if (window._resizeTimer) clearTimeout(window._resizeTimer);
-        window._resizeTimer = setTimeout(() => {
-          calculateLoan();
-        }, 120);
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => drawChart(
+          Array.from(el.scheduleBody.querySelectorAll('tr')).length
+            ? (function() { calculateLoan(); return null; })()
+            : null
+        ), 120);
       });
 
-      calculateLoan();
+      // Pre-render on DOMContentLoaded so crawlers see initial data
+      function boot() { calculateLoan(); }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+      else boot();
     })();
   </script>
-    <!-- ===== SHARE MODAL ===== -->
-  <div class="share-overlay" id="shareOverlay" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" aria-hidden="true">
-    <div class="share-modal">
-      <button class="share-close" id="shareCloseBtn" aria-label="Close share dialog">✕</button>
-      <span class="share-emoji">💚</span>
-      <h3 id="shareModalTitle">Share with your loved ones</h3>
-      <p>Help a friend or family member save thousands of shillings on their next loan. It takes just a second.</p>
-
-      <div class="share-channels">
-        <!-- WhatsApp -->
-        <a class="share-channel" id="shareWhatsApp" href="#" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
-          <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          WhatsApp
-        </a>
-        <!-- X / Twitter -->
-        <a class="share-channel" id="shareTwitter" href="#" target="_blank" rel="noopener" aria-label="Share on X">
-          <svg viewBox="0 0 24 24" fill="#000000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          X
-        </a>
-        <!-- Facebook -->
-        <a class="share-channel" id="shareFacebook" href="#" target="_blank" rel="noopener" aria-label="Share on Facebook">
-          <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-          Facebook
-        </a>
-        <!-- Telegram -->
-        <a class="share-channel" id="shareTelegram" href="#" target="_blank" rel="noopener" aria-label="Share on Telegram">
-          <svg viewBox="0 0 24 24" fill="#229ED9"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          Telegram
-        </a>
-      </div>
-
-      <div class="share-copy-row">
-        <input type="text" id="shareUrlInput" readonly value="https://realloancalculator.vercel.app/" />
-        <button class="share-copy-btn" id="shareCopyBtn">Copy</button>
-      </div>
-      <div class="share-copied-msg" id="shareCopiedMsg">✓ Link copied — paste it anywhere!</div>
-    </div>
-  </div>
 </body>
 </html>
