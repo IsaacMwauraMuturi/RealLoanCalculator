@@ -1,9 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-KE">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Loan Calculator · KES (Kenya) with charts</title>
+
+  <!-- ===== PRIMARY SEO META ===== -->
+  <title>Loan Calculator Kenya (KES) — Free Reducing Balance & Amortization Calculator</title>
+  <meta name="description" content="Free loan calculator for Kenya in KES. Calculate monthly payments, total interest, amortization schedules and upfront bank fees (KCB, Co-op, Equity, NBK) using the reducing balance method. Includes extra payment & lump-sum savings analysis." />
+  <meta name="keywords" content="loan calculator Kenya, KES loan calculator, reducing balance calculator Kenya, amortization schedule Kenya, bank loan calculator KCB Co-op Equity NBK, loan repayment calculator, SACCO loan calculator, extra payment loan savings" />
+  <meta name="author" content="RealLoanCalculator" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="canonical" href="https://realloancalculator.vercel.app/" />
+
+  <!-- ===== OPEN GRAPH (Facebook, LinkedIn, WhatsApp) ===== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RealLoanCalculator" />
+  <meta property="og:title" content="Loan Calculator Kenya (KES) — Free Reducing Balance & Amortization Calculator" />
+  <meta property="og:description" content="Calculate monthly loan payments in KES with reducing balance interest, bank fees, amortization schedule and early repayment savings. Works for KCB, Co-op, Equity, NBK and SACCO loans." />
+  <meta property="og:url" content="https://realloancalculator.vercel.app/" />
+  <meta property="og:locale" content="en_KE" />
+  <meta property="og:image" content="https://realloancalculator.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="RealLoanCalculator — Kenya loan amortization calculator with charts" />
+
+  <!-- ===== TWITTER / X CARD ===== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Loan Calculator Kenya (KES) — Free Amortization Calculator" />
+  <meta name="twitter:description" content="Calculate monthly installments, total interest, bank fees and savings from extra payments for Kenyan bank loans in KES." />
+  <meta name="twitter:image" content="https://realloancalculator.vercel.app/og-image.png" />
+
+  <!-- ===== GEO / LOCALE SIGNALS ===== -->
+  <meta name="geo.region" content="KE" />
+  <meta name="geo.placename" content="Kenya" />
+  <meta name="language" content="English" />
+
+  <!-- ===== JSON-LD STRUCTURED DATA (SoftwareApplication + FAQ + Breadcrumb) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://realloancalculator.vercel.app/#app",
+        "name": "RealLoanCalculator",
+        "url": "https://realloancalculator.vercel.app/",
+        "description": "Free Kenya loan calculator in KES. Computes reducing balance monthly payments, total interest, amortization schedules and upfront bank fees for KCB, Co-op, Equity, NBK and SACCO loans.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "en-KE",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KES"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Kenya"
+        },
+        "featureList": [
+          "Reducing balance amortization",
+          "KES currency formatting",
+          "Upfront bank fee calculation",
+          "Extra monthly and lump-sum payment savings",
+          "Yearly amortization schedule",
+          "Interactive charts"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://realloancalculator.vercel.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is a loan calculated in Kenya using the reducing balance method?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The reducing balance method uses the annuity formula M = P × [ r(1+r)^n ] / [ (1+r)^n − 1 ], where P is the principal, r is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of months. Interest is charged only on the outstanding balance, so the interest portion of each installment falls over time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What upfront fees should I budget for on a Kenyan bank loan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Typical charges include a processing or appraisal fee of about 2%–3% of the loan, 20% excise duty on that fee, and credit life insurance of around 0.5%–1% per year of the loan balance. On a KES 2,000,000 facility these charges can exceed KES 70,000."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does paying extra on my loan reduce total interest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Extra monthly principal and one-time lump-sum payments reduce the outstanding balance faster, lowering the interest charged each month. The calculator compares your accelerated scenario with the baseline to show the exact interest saved and months saved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this loan calculator suitable for KCB, Co-op, Equity and NBK loans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Built-in presets approximate typical interest rates, maximum terms, appraisal fees and credit life insurance for KCB, Co-operative Bank, Equity Bank and NBK. A Custom / SACCO profile is also available for other lenders."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://realloancalculator.vercel.app/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://realloancalculator.vercel.app/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- ===== STYLES (unchanged from your app) ===== -->
   <style>
     :root {
       --primary: #0f766e;
@@ -367,23 +487,70 @@
     .highlight-row {
       background: var(--primary-light) !important;
     }
+    /* SEO content section */
+    .seo-content {
+      margin-top: 40px;
+      padding: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .seo-content h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .seo-content h2:first-of-type {
+      margin-top: 0;
+    }
+    .seo-content h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+    .seo-content p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .seo-content ul {
+      margin: 0 0 16px 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .seo-content li {
+      margin-bottom: 6px;
+    }
+    .seo-content a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 16px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Loan Amortization & Payment Calculator</h1>
-        <p>Adjust principal, interest, term, or extra payments. Includes Kenyan bank fees, charts, and full schedule.</p>
+        <h1>Loan Calculator Kenya — Reducing Balance &amp; Amortization (KES)</h1>
+        <p>Free Kenya loan calculator in KES. Model monthly repayments, total interest, upfront bank fees and early repayment savings for KCB, Co‑operative Bank, Equity, NBK and SACCO loans.</p>
       </div>
       <div class="badge">KES · reducing balance</div>
     </header>
 
-    <!-- Bank presets + inputs / results -->
+    <!-- ===== CALCULATOR (unchanged structure) ===== -->
     <div class="grid-2">
-      <!-- left: inputs -->
       <div class="card">
-        <h2>🔧 Loan parameters</h2>
+        <h2><span>🔧</span> Loan parameters</h2>
 
         <div class="bank-presets" id="bankPresets">
           <button class="bank-btn" data-bank="kcb">KCB</button>
@@ -460,7 +627,6 @@
           </div>
         </div>
 
-        <!-- upfront fee summary -->
         <div class="fee-details" id="feeDetails">
           <div class="fee-row"><span>Appraisal (2.5%)</span> <strong id="feeAppraisal">KES 50,000</strong></div>
           <div class="fee-row"><span>Excise duty (20%)</span> <strong id="feeExcise">KES 10,000</strong></div>
@@ -471,9 +637,8 @@
         </div>
       </div>
 
-      <!-- right: results summary -->
       <div class="card">
-        <h2>📊 Payment summary</h2>
+        <h2><span>📊</span> Payment summary</h2>
         <div class="summary-hero">
           <div class="label">Monthly installment (base)</div>
           <div class="amount" id="monthlyPaymentDisplay">KES 32,267</div>
@@ -514,11 +679,10 @@
       </div>
     </div>
 
-    <!-- Charts section -->
     <div class="card charts-section">
-      <h2>📈 Yearly principal vs interest</h2>
+      <h2><span>📈</span> Yearly principal vs interest</h2>
       <div class="chart-container">
-        <canvas id="loanChart"></canvas>
+        <canvas id="loanChart" aria-label="Yearly principal and interest bar chart"></canvas>
       </div>
       <div class="chart-legend">
         <span><span class="dot" style="background: var(--primary); width:12px; height:12px;"></span> Principal</span>
@@ -526,7 +690,6 @@
       </div>
     </div>
 
-    <!-- Amortization schedule -->
     <div class="card schedule-section">
       <div class="schedule-header">
         <h3>📋 Yearly amortization schedule</h3>
@@ -547,11 +710,76 @@
         </table>
       </div>
     </div>
+
+    <!-- ===== SEO ON-PAGE CONTENT ===== -->
+    <section class="seo-content" aria-labelledby="about-calculator">
+      <h2 id="about-calculator">About this Kenya loan calculator</h2>
+      <p>
+        This free <strong>loan calculator for Kenya</strong> estimates your monthly repayment, total interest and total cost of borrowing in Kenyan Shillings (KES). It uses the <strong>reducing balance amortization method</strong> — the standard approach used by Kenyan commercial banks, SACCOs and microfinance institutions for personal, salary, asset‑finance and mortgage loans.
+      </p>
+      <p>
+        Unlike a basic installment calculator, this tool also models the <strong>upfront costs charged by Kenyan lenders</strong>, including the processing/appraisal fee, the 20% excise duty on bank fees, and credit life insurance. You can choose whether these fees are <em>deducted from your payout</em> or <em>capitalized into the loan</em>, giving you a realistic picture of the cash you actually receive.
+      </p>
+
+      <h2>How the reducing balance formula works</h2>
+      <p>
+        The base monthly installment <strong>M</strong> is computed with the standard annuity formula:
+      </p>
+      <p style="font-family: monospace; background: var(--bg); padding: 12px 16px; border-radius: 8px; color: var(--text);">
+        M = P × [ r(1+r)<sup>n</sup> ] ÷ [ (1+r)<sup>n</sup> − 1 ]
+      </p>
+      <p>
+        Where <strong>P</strong> is the financed principal, <strong>r</strong> is the monthly interest rate (annual rate ÷ 12 ÷ 100) and <strong>n</strong> is the number of monthly installments (years × 12). Because interest is charged only on the outstanding balance, the interest portion of each installment declines over time — which is why the reducing balance method is cheaper than the flat‑rate method for the same headline rate.
+      </p>
+
+      <h2>What upfront costs should I budget for?</h2>
+      <p>In addition to monthly interest and principal, Kenyan check‑off banks typically charge or deduct:</p>
+      <ul>
+        <li><strong>Processing / appraisal fee</strong> — usually 2%–3% of the loan (KES 40,000 – KES 60,000 on a KES 2M loan).</li>
+        <li><strong>Excise duty on fees</strong> — 20% of the processing fee (KES 8,000 – KES 12,000).</li>
+        <li><strong>Credit life insurance</strong> — typically 0.5%–1% per year of the loan balance.</li>
+      </ul>
+      <p>
+        These charges are itemised in the “Upfront fees” panel of the calculator and included in the total cost comparison.
+      </p>
+
+      <h2>Using extra payments to save on interest</h2>
+      <p>
+        Adding an <strong>extra monthly principal</strong> amount or a <strong>one‑time lump sum</strong> reduces your outstanding balance faster, lowering the interest charged each month. The calculator automatically compares your accelerated scenario with the baseline schedule and reports the <strong>interest saved</strong> and <strong>months saved</strong> in the savings banner and KPI cards.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+
+      <div class="faq-item">
+        <h3>How is a loan calculated in Kenya using the reducing balance method?</h3>
+        <p>Interest is charged only on the outstanding balance using the annuity formula above. Each monthly installment is fixed, but the interest portion falls and the principal portion rises over time, so the loan is cheaper overall than a flat‑rate loan with the same headline rate.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What upfront fees should I budget for on a Kenyan bank loan?</h3>
+        <p>Processing or appraisal fees of 2%–3%, 20% excise duty on that fee, and credit life insurance of about 0.5%–1% per year of the loan balance. On a KES 2,000,000 facility these can exceed KES 70,000 in total.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does paying extra on my loan reduce total interest?</h3>
+        <p>Yes. Extra monthly principal and lump‑sum payments reduce the outstanding balance faster, lowering the interest charged each month. The calculator shows the exact interest saved and months saved versus the baseline schedule.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is this loan calculator suitable for KCB, Co‑op, Equity and NBK loans?</h3>
+        <p>Yes. Built‑in presets approximate typical interest rates, maximum terms, appraisal fees and credit life insurance for KCB, Co‑operative Bank, Equity Bank and NBK. A Custom / SACCO profile is also available for other lenders.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this calculator account for inflation or opportunity cost?</h3>
+        <p>No. It focuses on the contractual cost of the loan in nominal KES. For a full financial decision, also consider inflation, expected return on alternative investments, and your liquidity needs.</p>
+      </div>
+    </section>
+
+    <footer style="margin-top: 32px; text-align: center; font-size: 0.8rem; color: var(--muted);">
+      <p>RealLoanCalculator — free Kenya loan &amp; amortization calculator in KES. For educational and planning purposes only; not financial advice.</p>
+    </footer>
   </div>
 
+  <!-- ===== SCRIPT (unchanged logic) ===== -->
   <script>
     (function() {
-      // ---------- Bank presets lookup ----------
       const BANK_PRESETS = {
         kcb:    { rate: 14.5, maxTerm: 12, appraisal: 0.025, insurance: 0.006 },
         coop:   { rate: 13.8, maxTerm: 10, appraisal: 0.022, insurance: 0.005 },
@@ -560,7 +788,6 @@
         custom: { rate: 15.0, maxTerm: 15, appraisal: 0.025, insurance: 0.006 }
       };
 
-      // DOM elements
       const el = {
         principalInput: document.getElementById('principalInput'),
         principalSlider: document.getElementById('principalSlider'),
@@ -597,14 +824,11 @@
         chartCanvas: document.getElementById('loanChart')
       };
 
-      // state
       let currentBank = 'custom';
-      let feeMode = 'deduct'; // 'deduct' or 'capitalize'
+      let feeMode = 'deduct';
 
-      // Helper: format KES
       const formatKES = (num) => 'KES ' + Math.round(num).toLocaleString('en-KE');
 
-      // ---------- Core amortization engine ----------
       function simulateLoan(P, annualRate, years, extraMonthly, lumpSum, lumpMonth) {
         const r = annualRate / 100 / 12;
         const n = Math.round(years * 12);
@@ -621,7 +845,7 @@
         const yearlyData = [];
         let yearPrincipal = 0;
         let yearInterest = 0;
-        const maxIterations = n * 2 + 50; // safety
+        const maxIterations = n * 2 + 50;
         let iterations = 0;
         while (balance > 0.01 && iterations < maxIterations) {
           iterations++;
@@ -631,7 +855,6 @@
           if (monthsElapsed === lumpMonth && lumpSum > 0) {
             principalForMonth += lumpSum;
           }
-          // cap final payment
           if (principalForMonth > balance) {
             principalForMonth = balance;
           }
@@ -642,7 +865,6 @@
           yearPrincipal += principalForMonth;
           yearInterest += interestForMonth;
 
-          // year-end snapshot (or final)
           if (monthsElapsed % 12 === 0 || balance <= 0.01) {
             yearlyData.push({
               year: Math.ceil(monthsElapsed / 12),
@@ -655,7 +877,6 @@
             yearInterest = 0;
           }
         }
-        // if last year incomplete but data pushed already
         return {
           baseMonthly,
           totalInterest,
@@ -665,9 +886,7 @@
         };
       }
 
-      // ---------- Main calculation & UI update ----------
       function calculateLoan() {
-        // read and sanitize inputs
         let requestedPrincipal = Math.max(0, parseFloat(el.principalInput.value) || 0);
         let annualRate = Math.max(0.1, Math.min(40, parseFloat(el.rateInput.value) || 0));
         let years = Math.max(1, Math.min(25, parseFloat(el.termInput.value) || 1));
@@ -676,50 +895,40 @@
         let lumpMonth = Math.max(1, Math.min(300, parseInt(el.lumpMonthInput.value) || 1));
         feeMode = el.feeModeSelect.value;
 
-        // bank preset fees (appraisal % and insurance %)
         const preset = BANK_PRESETS[currentBank] || BANK_PRESETS.custom;
         const appraisalPct = preset.appraisal;
         const insurancePct = preset.insurance;
 
-        // Compute upfront fees (based on requested principal)
         const appraisalFee = requestedPrincipal * appraisalPct;
         const exciseDuty = appraisalFee * 0.20;
         const insuranceFee = requestedPrincipal * insurancePct;
         const totalUpfront = appraisalFee + exciseDuty + insuranceFee;
 
-        // Determine financed principal & net payout
         let P, netDisbursed;
         if (feeMode === 'deduct') {
           P = requestedPrincipal;
           netDisbursed = requestedPrincipal - totalUpfront;
           if (netDisbursed < 0) netDisbursed = 0;
-        } else { // capitalize
+        } else {
           P = requestedPrincipal + totalUpfront;
           netDisbursed = requestedPrincipal;
         }
 
-        // update fee display
         el.feeAppraisal.textContent = formatKES(appraisalFee);
         el.feeExcise.textContent = formatKES(exciseDuty);
         el.feeInsurance.textContent = formatKES(insuranceFee);
         el.feeTotal.textContent = formatKES(totalUpfront);
         el.netPayoutDisplay.textContent = `Net cash disbursed: ${formatKES(netDisbursed)}`;
 
-        // ----- run baseline (no extra, no lump) -----
         const baseline = simulateLoan(P, annualRate, years, 0, 0, 0);
-
-        // ----- run accelerated scenario (with extra & lump) -----
         const accelerated = simulateLoan(P, annualRate, years, extraMonthly, lumpSum, lumpMonth);
 
-        // compute savings
         const interestSaved = Math.max(0, baseline.totalInterest - accelerated.totalInterest);
         const monthsSaved = Math.max(0, baseline.monthsElapsed - accelerated.monthsElapsed);
 
-        // monthly payment display (base + extra) for accelerated scenario
         const displayMonthly = accelerated.baseMonthly + extraMonthly;
         el.monthlyPaymentDisplay.textContent = formatKES(displayMonthly);
 
-        // payoff time
         const yrsOut = Math.floor(accelerated.monthsElapsed / 12);
         const mosOut = accelerated.monthsElapsed % 12;
         const timeText = mosOut > 0
@@ -727,12 +936,10 @@
           : `${yrsOut} year${yrsOut !== 1 ? 's' : ''} (${accelerated.monthsElapsed} months)`;
         el.payoffTimeDisplay.textContent = `Payoff: ${timeText}`;
 
-        // summary numbers (accelerated)
         el.summaryPrincipal.textContent = formatKES(P);
         el.summaryInterest.textContent = formatKES(accelerated.totalInterest);
         el.summaryTotal.textContent = formatKES(accelerated.totalPaid);
 
-        // interest saved row & banner
         if (interestSaved > 1) {
           el.interestSavedRow.style.display = 'flex';
           el.summarySaved.textContent = formatKES(interestSaved);
@@ -744,13 +951,11 @@
           el.savingsBanner.style.display = 'none';
         }
 
-        // bar ratio
         const principalPct = accelerated.totalPaid > 0 ? (P / accelerated.totalPaid) * 100 : 100;
         const interestPct = accelerated.totalPaid > 0 ? (accelerated.totalInterest / accelerated.totalPaid) * 100 : 0;
         el.principalBar.style.width = `${Math.min(100, principalPct)}%`;
         el.interestBar.style.width = `${Math.min(100, interestPct)}%`;
 
-        // ----- render yearly table (accelerated) -----
         const yearlyData = accelerated.yearlyData;
         el.scheduleBody.innerHTML = yearlyData.map(row => `
           <tr>
@@ -762,48 +967,33 @@
           </tr>
         `).join('');
 
-        // ----- draw chart -----
         drawChart(yearlyData);
       }
 
-      // ---------- Canvas chart drawing ----------
       function drawChart(yearlyData) {
         const canvas = el.chartCanvas;
         const ctx = canvas.getContext('2d');
         const container = canvas.parentElement;
         const dpr = window.devicePixelRatio || 1;
-
-        // set canvas size to container size
         const rect = container.getBoundingClientRect();
         const width = rect.width;
         const height = rect.height;
-
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         canvas.style.width = width + 'px';
         canvas.style.height = height + 'px';
         ctx.scale(dpr, dpr);
-
-        // clear
         ctx.clearRect(0, 0, width, height);
-
         if (!yearlyData || yearlyData.length === 0) return;
-
-        // chart margins
         const padding = { top: 20, right: 20, bottom: 40, left: 60 };
         const chartW = width - padding.left - padding.right;
         const chartH = height - padding.top - padding.bottom;
-
-        // find max value among principalPaid and interestPaid
         let maxVal = 0;
         yearlyData.forEach(d => {
           maxVal = Math.max(maxVal, d.principalPaid, d.interestPaid);
         });
-        maxVal = maxVal * 1.12; // headroom
-
+        maxVal = maxVal * 1.12;
         if (maxVal <= 0) return;
-
-        // y-axis grid lines and labels (5 lines)
         const ySteps = 5;
         ctx.font = '10px -apple-system, sans-serif';
         ctx.fillStyle = '#64748b';
@@ -818,23 +1008,17 @@
           ctx.moveTo(padding.left, y);
           ctx.lineTo(width - padding.right, y);
           ctx.stroke();
-          // label
           let label;
           if (yVal >= 1e6) label = (yVal / 1e6).toFixed(1) + 'M';
           else if (yVal >= 1e3) label = (yVal / 1e3).toFixed(0) + 'k';
           else label = yVal.toFixed(0);
           ctx.fillText(label, padding.left - 8, y);
         }
-
-        // x-axis labels & bars
         const barGroupWidth = chartW / yearlyData.length;
         const barWidth = Math.min(22, barGroupWidth * 0.35);
         const gap = 2;
-
         yearlyData.forEach((d, idx) => {
           const groupX = padding.left + idx * barGroupWidth + barGroupWidth / 2;
-
-          // Principal bar (left)
           const pHeight = (d.principalPaid / maxVal) * chartH;
           const pX = groupX - barWidth - gap/2;
           const pY = padding.top + chartH - pHeight;
@@ -842,8 +1026,6 @@
           ctx.beginPath();
           ctx.roundRect(pX, pY, barWidth, pHeight, 3);
           ctx.fill();
-
-          // Interest bar (right)
           const iHeight = (d.interestPaid / maxVal) * chartH;
           const iX = groupX + gap/2;
           const iY = padding.top + chartH - iHeight;
@@ -851,18 +1033,12 @@
           ctx.beginPath();
           ctx.roundRect(iX, iY, barWidth, iHeight, 3);
           ctx.fill();
-
-          // x-axis label (year)
           ctx.fillStyle = '#64748b';
           ctx.font = '10px -apple-system, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           ctx.fillText('Y' + d.year, groupX, padding.top + chartH + 8);
-
-          // optional: highlight crossover year? could add but not required.
         });
-
-        // Draw axis lines
         ctx.beginPath();
         ctx.strokeStyle = '#cbd5e1';
         ctx.lineWidth = 1;
@@ -872,7 +1048,6 @@
         ctx.stroke();
       }
 
-      // Polyfill for roundRect
       if (!CanvasRenderingContext2D.prototype.roundRect) {
         CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
           if (w < 2 * r) r = w / 2;
@@ -890,7 +1065,6 @@
         };
       }
 
-      // ---------- sync pairs ----------
       function syncPair(input, slider) {
         input.addEventListener('input', () => {
           slider.value = input.value;
@@ -906,32 +1080,26 @@
       syncPair(el.termInput, el.termSlider);
       syncPair(el.extraInput, el.extraSlider);
 
-      // extra listeners for lump sum, month, fee mode
       [el.lumpSumInput, el.lumpMonthInput, el.feeModeSelect].forEach(inp => {
         inp.addEventListener('input', calculateLoan);
         inp.addEventListener('change', calculateLoan);
       });
 
-      // toggle schedule
       el.toggleScheduleBtn.addEventListener('click', () => {
         const isHidden = el.scheduleWrapper.style.display === 'none';
         el.scheduleWrapper.style.display = isHidden ? 'block' : 'none';
         el.toggleScheduleBtn.textContent = isHidden ? 'Hide schedule' : 'Show schedule';
       });
 
-      // bank preset buttons
       el.bankPresets.addEventListener('click', (e) => {
         const btn = e.target.closest('.bank-btn');
         if (!btn) return;
         const bankKey = btn.dataset.bank;
         currentBank = bankKey;
-        // update active class
         document.querySelectorAll('.bank-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
         const preset = BANK_PRESETS[bankKey];
         if (preset) {
-          // set rate, term max, and slider limits
           el.rateInput.value = preset.rate;
           el.rateSlider.value = preset.rate;
           const maxTerm = preset.maxTerm;
@@ -945,19 +1113,15 @@
         calculateLoan();
       });
 
-      // initial active bank (custom)
       document.querySelector('.bank-btn[data-bank="custom"]').classList.add('active');
 
-      // window resize redraw chart
       window.addEventListener('resize', () => {
-        // debounce by requestAnimationFrame
         if (window._resizeTimer) clearTimeout(window._resizeTimer);
         window._resizeTimer = setTimeout(() => {
-          calculateLoan(); // will redraw chart
+          calculateLoan();
         }, 120);
       });
 
-      // initial calculation
       calculateLoan();
     })();
   </script>
