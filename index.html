@@ -1,1 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Loan Calculator · KES (Kenya) with charts</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #e6f7f5;
+      --accent: #f59e0b;
+      --accent-light: #fff4e0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #0e9f6e;
+      --danger: #e11d48;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+    }
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2 span {
+      color: var(--primary);
+    }
+    .input-group {
+      margin-bottom: 22px;
+    }
+    .input-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .prefix, .suffix {
+      position: absolute;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      pointer-events: none;
+    }
+    .prefix { left: 14px; }
+    .suffix { right: 14px; }
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: #ffffff;
+    }
+    input[type="number"].has-prefix { padding-left: 52px; }
+    input[type="number"].has-suffix { padding-right: 60px; }
+    input[type="number"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    input[type="range"] {
+      width: 100%;
+      margin-top: 10px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+      border-radius: 999px;
+    }
+    .bank-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .bank-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .bank-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .bank-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    .summary-hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 22px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .summary-hero .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+    .summary-hero .amount {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin: 4px 0;
+      letter-spacing: -0.02em;
+    }
+    .summary-hero .sub {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    .bar-container {
+      height: 16px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 18px 0 12px;
+    }
+    .bar-principal {
+      background: var(--primary);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+    .bar-interest {
+      background: var(--accent);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .breakdown-item:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding-top: 4px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    .fee-details {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 16px 0 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .fee-details .fee-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .fee-details .fee-row strong {
+      color: var(--text);
+    }
+    .savings-banner {
+      background: var(--primary-light);
+      border-left: 5px solid var(--success);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+    }
+    .savings-banner strong {
+      font-weight: 700;
+    }
+    .charts-section {
+      margin: 24px 0;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      margin-top: 12px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+    }
+    .chart-legend {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .chart-legend span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .schedule-section {
+      margin-top: 8px;
+    }
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .toggle-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--primary);
+      transition: all 0.15s;
+    }
+    .toggle-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      max-height: 340px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: right;
+      min-width: 600px;
+    }
+    th, td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      color: var(--muted);
+      z-index: 2;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .highlight-row {
+      background: var(--primary-light) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Loan Amortization & Payment Calculator</h1>
+        <p>Adjust principal, interest, term, or extra payments. Includes Kenyan bank fees, charts, and full schedule.</p>
+      </div>
+      <div class="badge">KES · reducing balance</div>
+    </header>
 
+    <!-- Bank presets + inputs / results -->
+    <div class="grid-2">
+      <!-- left: inputs -->
+      <div class="card">
+        <h2>🔧 Loan parameters</h2>
+
+        <div class="bank-presets" id="bankPresets">
+          <button class="bank-btn" data-bank="kcb">KCB</button>
+          <button class="bank-btn" data-bank="coop">Co-op</button>
+          <button class="bank-btn" data-bank="equity">Equity</button>
+          <button class="bank-btn" data-bank="nbk">NBK</button>
+          <button class="bank-btn" data-bank="custom">Custom / SACCO</button>
+        </div>
+
+        <div class="input-group">
+          <div class="input-header">
+            <label for="principalInput">Loan Principal</label>
+          </div>
+          <div class="input-wrapper">
+            <span class="prefix">KES</span>
+            <input type="number" id="principalInput" class="has-prefix" value="2000000" min="50000" max="20000000" step="10000" />
+          </div>
+          <input type="range" id="principalSlider" value="2000000" min="50000" max="10000000" step="50000" />
+        </div>
+
+        <div class="input-group">
+          <div class="input-header">
+            <label for="rateInput">Annual interest rate (reducing)</label>
+          </div>
+          <div class="input-wrapper">
+            <input type="number" id="rateInput" class="has-suffix" value="15" min="0.5" max="40" step="0.1" />
+            <span class="suffix">% p.a.</span>
+          </div>
+          <input type="range" id="rateSlider" value="15" min="1" max="30" step="0.25" />
+        </div>
+
+        <div class="input-group">
+          <div class="input-header">
+            <label for="termInput">Repayment period</label>
+          </div>
+          <div class="input-wrapper">
+            <input type="number" id="termInput" class="has-suffix" value="10" min="1" max="25" step="1" />
+            <span class="suffix">Years</span>
+          </div>
+          <input type="range" id="termSlider" value="10" min="1" max="15" step="1" />
+        </div>
+
+        <div class="input-group">
+          <div class="input-header">
+            <label for="extraInput">Extra monthly principal</label>
+          </div>
+          <div class="input-wrapper">
+            <span class="prefix">KES</span>
+            <input type="number" id="extraInput" class="has-prefix" value="0" min="0" max="1000000" step="500" />
+          </div>
+          <input type="range" id="extraSlider" value="0" min="0" max="50000" step="500" />
+        </div>
+
+        <div class="input-group" style="margin-bottom: 0;">
+          <div class="input-header">
+            <label for="lumpSumInput">Lump‑sum (optional)</label>
+          </div>
+          <div class="input-wrapper">
+            <span class="prefix">KES</span>
+            <input type="number" id="lumpSumInput" class="has-prefix" value="0" min="0" max="2000000" step="10000" />
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 8px;">
+            <div style="flex: 1;">
+              <label style="font-size:0.75rem; color: var(--muted);">Month #</label>
+              <input type="number" id="lumpMonthInput" value="12" min="1" max="300" step="1" style="padding:8px 12px; font-size:0.9rem;" />
+            </div>
+            <div style="flex: 1;">
+              <label style="font-size:0.75rem; color: var(--muted);">Fee mode</label>
+              <select id="feeModeSelect" style="width:100%; padding:8px 12px; border-radius:10px; border:1.5px solid var(--border); font-size:0.9rem; font-weight:500; background:#fff;">
+                <option value="deduct">Deduct from payout</option>
+                <option value="capitalize">Capitalize into loan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- upfront fee summary -->
+        <div class="fee-details" id="feeDetails">
+          <div class="fee-row"><span>Appraisal (2.5%)</span> <strong id="feeAppraisal">KES 50,000</strong></div>
+          <div class="fee-row"><span>Excise duty (20%)</span> <strong id="feeExcise">KES 10,000</strong></div>
+          <div class="fee-row"><span>Credit life (0.6%)</span> <strong id="feeInsurance">KES 12,000</strong></div>
+          <div class="fee-row" style="border-top:1px solid var(--border); padding-top:6px; margin-top:4px;">
+            <span>Total upfront</span> <strong id="feeTotal">KES 72,000</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- right: results summary -->
+      <div class="card">
+        <h2>📊 Payment summary</h2>
+        <div class="summary-hero">
+          <div class="label">Monthly installment (base)</div>
+          <div class="amount" id="monthlyPaymentDisplay">KES 32,267</div>
+          <div class="sub" id="payoffTimeDisplay">Payoff: 10 years (120 months)</div>
+        </div>
+
+        <div class="bar-container" title="Principal vs total interest">
+          <div class="bar-principal" id="principalBar" style="width: 52%;"></div>
+          <div class="bar-interest" id="interestBar" style="width: 48%;"></div>
+        </div>
+
+        <div class="breakdown-list">
+          <div class="breakdown-item">
+            <span><span class="dot" style="background: var(--primary);"></span>Financed principal</span>
+            <span id="summaryPrincipal">KES 2,000,000</span>
+          </div>
+          <div class="breakdown-item">
+            <span><span class="dot" style="background: var(--accent);"></span>Total interest</span>
+            <span id="summaryInterest">KES 1,872,039</span>
+          </div>
+          <div class="breakdown-item" id="interestSavedRow" style="display: none; color: var(--primary); font-weight:600;">
+            <span>⚡ Interest saved (extra payments)</span>
+            <span id="summarySaved">KES 0</span>
+          </div>
+          <div class="breakdown-item">
+            <span>Total repaid (principal+interest)</span>
+            <span id="summaryTotal">KES 3,872,039</span>
+          </div>
+        </div>
+
+        <div id="savingsBanner" class="savings-banner" style="display: none;">
+          <span>✅ Early repayment saves you <strong id="bannerSaved">KES 0</strong> and <strong id="bannerMonths">0 months</strong></span>
+        </div>
+
+        <div style="margin-top: 16px; font-size:0.85rem; color: var(--muted);">
+          <span id="netPayoutDisplay">Net cash disbursed: KES 1,928,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts section -->
+    <div class="card charts-section">
+      <h2>📈 Yearly principal vs interest</h2>
+      <div class="chart-container">
+        <canvas id="loanChart"></canvas>
+      </div>
+      <div class="chart-legend">
+        <span><span class="dot" style="background: var(--primary); width:12px; height:12px;"></span> Principal</span>
+        <span><span class="dot" style="background: var(--accent); width:12px; height:12px;"></span> Interest</span>
+      </div>
+    </div>
+
+    <!-- Amortization schedule -->
+    <div class="card schedule-section">
+      <div class="schedule-header">
+        <h3>📋 Yearly amortization schedule</h3>
+        <button class="toggle-btn" id="toggleScheduleBtn">Hide schedule</button>
+      </div>
+      <div class="table-wrapper" id="scheduleWrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Principal paid</th>
+              <th>Interest paid</th>
+              <th>Total paid</th>
+              <th>Ending balance</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- Bank presets lookup ----------
+      const BANK_PRESETS = {
+        kcb:    { rate: 14.5, maxTerm: 12, appraisal: 0.025, insurance: 0.006 },
+        coop:   { rate: 13.8, maxTerm: 10, appraisal: 0.022, insurance: 0.005 },
+        equity: { rate: 15.2, maxTerm: 12, appraisal: 0.028, insurance: 0.007 },
+        nbk:    { rate: 14.0, maxTerm: 10, appraisal: 0.020, insurance: 0.005 },
+        custom: { rate: 15.0, maxTerm: 15, appraisal: 0.025, insurance: 0.006 }
+      };
+
+      // DOM elements
+      const el = {
+        principalInput: document.getElementById('principalInput'),
+        principalSlider: document.getElementById('principalSlider'),
+        rateInput: document.getElementById('rateInput'),
+        rateSlider: document.getElementById('rateSlider'),
+        termInput: document.getElementById('termInput'),
+        termSlider: document.getElementById('termSlider'),
+        extraInput: document.getElementById('extraInput'),
+        extraSlider: document.getElementById('extraSlider'),
+        lumpSumInput: document.getElementById('lumpSumInput'),
+        lumpMonthInput: document.getElementById('lumpMonthInput'),
+        feeModeSelect: document.getElementById('feeModeSelect'),
+        monthlyPaymentDisplay: document.getElementById('monthlyPaymentDisplay'),
+        payoffTimeDisplay: document.getElementById('payoffTimeDisplay'),
+        principalBar: document.getElementById('principalBar'),
+        interestBar: document.getElementById('interestBar'),
+        summaryPrincipal: document.getElementById('summaryPrincipal'),
+        summaryInterest: document.getElementById('summaryInterest'),
+        summarySaved: document.getElementById('summarySaved'),
+        interestSavedRow: document.getElementById('interestSavedRow'),
+        summaryTotal: document.getElementById('summaryTotal'),
+        scheduleBody: document.getElementById('scheduleBody'),
+        toggleScheduleBtn: document.getElementById('toggleScheduleBtn'),
+        scheduleWrapper: document.getElementById('scheduleWrapper'),
+        bankPresets: document.getElementById('bankPresets'),
+        feeAppraisal: document.getElementById('feeAppraisal'),
+        feeExcise: document.getElementById('feeExcise'),
+        feeInsurance: document.getElementById('feeInsurance'),
+        feeTotal: document.getElementById('feeTotal'),
+        netPayoutDisplay: document.getElementById('netPayoutDisplay'),
+        savingsBanner: document.getElementById('savingsBanner'),
+        bannerSaved: document.getElementById('bannerSaved'),
+        bannerMonths: document.getElementById('bannerMonths'),
+        chartCanvas: document.getElementById('loanChart')
+      };
+
+      // state
+      let currentBank = 'custom';
+      let feeMode = 'deduct'; // 'deduct' or 'capitalize'
+
+      // Helper: format KES
+      const formatKES = (num) => 'KES ' + Math.round(num).toLocaleString('en-KE');
+
+      // ---------- Core amortization engine ----------
+      function simulateLoan(P, annualRate, years, extraMonthly, lumpSum, lumpMonth) {
+        const r = annualRate / 100 / 12;
+        const n = Math.round(years * 12);
+        let baseMonthly = 0;
+        if (r === 0) {
+          baseMonthly = P / n;
+        } else {
+          const factor = Math.pow(1 + r, n);
+          baseMonthly = (P * r * factor) / (factor - 1);
+        }
+        let balance = P;
+        let totalInterest = 0;
+        let monthsElapsed = 0;
+        const yearlyData = [];
+        let yearPrincipal = 0;
+        let yearInterest = 0;
+        const maxIterations = n * 2 + 50; // safety
+        let iterations = 0;
+        while (balance > 0.01 && iterations < maxIterations) {
+          iterations++;
+          monthsElapsed++;
+          const interestForMonth = balance * r;
+          let principalForMonth = (baseMonthly - interestForMonth) + extraMonthly;
+          if (monthsElapsed === lumpMonth && lumpSum > 0) {
+            principalForMonth += lumpSum;
+          }
+          // cap final payment
+          if (principalForMonth > balance) {
+            principalForMonth = balance;
+          }
+          balance -= principalForMonth;
+          if (balance < 0) balance = 0;
+
+          totalInterest += interestForMonth;
+          yearPrincipal += principalForMonth;
+          yearInterest += interestForMonth;
+
+          // year-end snapshot (or final)
+          if (monthsElapsed % 12 === 0 || balance <= 0.01) {
+            yearlyData.push({
+              year: Math.ceil(monthsElapsed / 12),
+              principalPaid: yearPrincipal,
+              interestPaid: yearInterest,
+              totalPaid: yearPrincipal + yearInterest,
+              endingBalance: Math.max(0, balance)
+            });
+            yearPrincipal = 0;
+            yearInterest = 0;
+          }
+        }
+        // if last year incomplete but data pushed already
+        return {
+          baseMonthly,
+          totalInterest,
+          monthsElapsed,
+          yearlyData,
+          totalPaid: P + totalInterest
+        };
+      }
+
+      // ---------- Main calculation & UI update ----------
+      function calculateLoan() {
+        // read and sanitize inputs
+        let requestedPrincipal = Math.max(0, parseFloat(el.principalInput.value) || 0);
+        let annualRate = Math.max(0.1, Math.min(40, parseFloat(el.rateInput.value) || 0));
+        let years = Math.max(1, Math.min(25, parseFloat(el.termInput.value) || 1));
+        let extraMonthly = Math.max(0, parseFloat(el.extraInput.value) || 0);
+        let lumpSum = Math.max(0, parseFloat(el.lumpSumInput.value) || 0);
+        let lumpMonth = Math.max(1, Math.min(300, parseInt(el.lumpMonthInput.value) || 1));
+        feeMode = el.feeModeSelect.value;
+
+        // bank preset fees (appraisal % and insurance %)
+        const preset = BANK_PRESETS[currentBank] || BANK_PRESETS.custom;
+        const appraisalPct = preset.appraisal;
+        const insurancePct = preset.insurance;
+
+        // Compute upfront fees (based on requested principal)
+        const appraisalFee = requestedPrincipal * appraisalPct;
+        const exciseDuty = appraisalFee * 0.20;
+        const insuranceFee = requestedPrincipal * insurancePct;
+        const totalUpfront = appraisalFee + exciseDuty + insuranceFee;
+
+        // Determine financed principal & net payout
+        let P, netDisbursed;
+        if (feeMode === 'deduct') {
+          P = requestedPrincipal;
+          netDisbursed = requestedPrincipal - totalUpfront;
+          if (netDisbursed < 0) netDisbursed = 0;
+        } else { // capitalize
+          P = requestedPrincipal + totalUpfront;
+          netDisbursed = requestedPrincipal;
+        }
+
+        // update fee display
+        el.feeAppraisal.textContent = formatKES(appraisalFee);
+        el.feeExcise.textContent = formatKES(exciseDuty);
+        el.feeInsurance.textContent = formatKES(insuranceFee);
+        el.feeTotal.textContent = formatKES(totalUpfront);
+        el.netPayoutDisplay.textContent = `Net cash disbursed: ${formatKES(netDisbursed)}`;
+
+        // ----- run baseline (no extra, no lump) -----
+        const baseline = simulateLoan(P, annualRate, years, 0, 0, 0);
+
+        // ----- run accelerated scenario (with extra & lump) -----
+        const accelerated = simulateLoan(P, annualRate, years, extraMonthly, lumpSum, lumpMonth);
+
+        // compute savings
+        const interestSaved = Math.max(0, baseline.totalInterest - accelerated.totalInterest);
+        const monthsSaved = Math.max(0, baseline.monthsElapsed - accelerated.monthsElapsed);
+
+        // monthly payment display (base + extra) for accelerated scenario
+        const displayMonthly = accelerated.baseMonthly + extraMonthly;
+        el.monthlyPaymentDisplay.textContent = formatKES(displayMonthly);
+
+        // payoff time
+        const yrsOut = Math.floor(accelerated.monthsElapsed / 12);
+        const mosOut = accelerated.monthsElapsed % 12;
+        const timeText = mosOut > 0
+          ? `${yrsOut} yr${yrsOut !== 1 ? 's' : ''} ${mosOut} mo${mosOut !== 1 ? 's' : ''} (${accelerated.monthsElapsed} months)`
+          : `${yrsOut} year${yrsOut !== 1 ? 's' : ''} (${accelerated.monthsElapsed} months)`;
+        el.payoffTimeDisplay.textContent = `Payoff: ${timeText}`;
+
+        // summary numbers (accelerated)
+        el.summaryPrincipal.textContent = formatKES(P);
+        el.summaryInterest.textContent = formatKES(accelerated.totalInterest);
+        el.summaryTotal.textContent = formatKES(accelerated.totalPaid);
+
+        // interest saved row & banner
+        if (interestSaved > 1) {
+          el.interestSavedRow.style.display = 'flex';
+          el.summarySaved.textContent = formatKES(interestSaved);
+          el.savingsBanner.style.display = 'flex';
+          el.bannerSaved.textContent = formatKES(interestSaved);
+          el.bannerMonths.textContent = `${monthsSaved} months`;
+        } else {
+          el.interestSavedRow.style.display = 'none';
+          el.savingsBanner.style.display = 'none';
+        }
+
+        // bar ratio
+        const principalPct = accelerated.totalPaid > 0 ? (P / accelerated.totalPaid) * 100 : 100;
+        const interestPct = accelerated.totalPaid > 0 ? (accelerated.totalInterest / accelerated.totalPaid) * 100 : 0;
+        el.principalBar.style.width = `${Math.min(100, principalPct)}%`;
+        el.interestBar.style.width = `${Math.min(100, interestPct)}%`;
+
+        // ----- render yearly table (accelerated) -----
+        const yearlyData = accelerated.yearlyData;
+        el.scheduleBody.innerHTML = yearlyData.map(row => `
+          <tr>
+            <td>Year ${row.year}</td>
+            <td>${formatKES(row.principalPaid)}</td>
+            <td>${formatKES(row.interestPaid)}</td>
+            <td>${formatKES(row.totalPaid)}</td>
+            <td>${formatKES(row.endingBalance)}</td>
+          </tr>
+        `).join('');
+
+        // ----- draw chart -----
+        drawChart(yearlyData);
+      }
+
+      // ---------- Canvas chart drawing ----------
+      function drawChart(yearlyData) {
+        const canvas = el.chartCanvas;
+        const ctx = canvas.getContext('2d');
+        const container = canvas.parentElement;
+        const dpr = window.devicePixelRatio || 1;
+
+        // set canvas size to container size
+        const rect = container.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.scale(dpr, dpr);
+
+        // clear
+        ctx.clearRect(0, 0, width, height);
+
+        if (!yearlyData || yearlyData.length === 0) return;
+
+        // chart margins
+        const padding = { top: 20, right: 20, bottom: 40, left: 60 };
+        const chartW = width - padding.left - padding.right;
+        const chartH = height - padding.top - padding.bottom;
+
+        // find max value among principalPaid and interestPaid
+        let maxVal = 0;
+        yearlyData.forEach(d => {
+          maxVal = Math.max(maxVal, d.principalPaid, d.interestPaid);
+        });
+        maxVal = maxVal * 1.12; // headroom
+
+        if (maxVal <= 0) return;
+
+        // y-axis grid lines and labels (5 lines)
+        const ySteps = 5;
+        ctx.font = '10px -apple-system, sans-serif';
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i <= ySteps; i++) {
+          const yVal = (maxVal / ySteps) * i;
+          const y = padding.top + chartH - (yVal / maxVal) * chartH;
+          ctx.beginPath();
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 0.8;
+          ctx.moveTo(padding.left, y);
+          ctx.lineTo(width - padding.right, y);
+          ctx.stroke();
+          // label
+          let label;
+          if (yVal >= 1e6) label = (yVal / 1e6).toFixed(1) + 'M';
+          else if (yVal >= 1e3) label = (yVal / 1e3).toFixed(0) + 'k';
+          else label = yVal.toFixed(0);
+          ctx.fillText(label, padding.left - 8, y);
+        }
+
+        // x-axis labels & bars
+        const barGroupWidth = chartW / yearlyData.length;
+        const barWidth = Math.min(22, barGroupWidth * 0.35);
+        const gap = 2;
+
+        yearlyData.forEach((d, idx) => {
+          const groupX = padding.left + idx * barGroupWidth + barGroupWidth / 2;
+
+          // Principal bar (left)
+          const pHeight = (d.principalPaid / maxVal) * chartH;
+          const pX = groupX - barWidth - gap/2;
+          const pY = padding.top + chartH - pHeight;
+          ctx.fillStyle = '#0f766e';
+          ctx.beginPath();
+          ctx.roundRect(pX, pY, barWidth, pHeight, 3);
+          ctx.fill();
+
+          // Interest bar (right)
+          const iHeight = (d.interestPaid / maxVal) * chartH;
+          const iX = groupX + gap/2;
+          const iY = padding.top + chartH - iHeight;
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.roundRect(iX, iY, barWidth, iHeight, 3);
+          ctx.fill();
+
+          // x-axis label (year)
+          ctx.fillStyle = '#64748b';
+          ctx.font = '10px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('Y' + d.year, groupX, padding.top + chartH + 8);
+
+          // optional: highlight crossover year? could add but not required.
+        });
+
+        // Draw axis lines
+        ctx.beginPath();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.moveTo(padding.left, padding.top);
+        ctx.lineTo(padding.left, padding.top + chartH);
+        ctx.lineTo(width - padding.right, padding.top + chartH);
+        ctx.stroke();
+      }
+
+      // Polyfill for roundRect
+      if (!CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+          if (w < 2 * r) r = w / 2;
+          if (h < 2 * r) r = h / 2;
+          this.moveTo(x + r, y);
+          this.lineTo(x + w - r, y);
+          this.quadraticCurveTo(x + w, y, x + w, y + r);
+          this.lineTo(x + w, y + h - r);
+          this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          this.lineTo(x + r, y + h);
+          this.quadraticCurveTo(x, y + h, x, y + h - r);
+          this.lineTo(x, y + r);
+          this.quadraticCurveTo(x, y, x + r, y);
+          return this;
+        };
+      }
+
+      // ---------- sync pairs ----------
+      function syncPair(input, slider) {
+        input.addEventListener('input', () => {
+          slider.value = input.value;
+          calculateLoan();
+        });
+        slider.addEventListener('input', () => {
+          input.value = slider.value;
+          calculateLoan();
+        });
+      }
+      syncPair(el.principalInput, el.principalSlider);
+      syncPair(el.rateInput, el.rateSlider);
+      syncPair(el.termInput, el.termSlider);
+      syncPair(el.extraInput, el.extraSlider);
+
+      // extra listeners for lump sum, month, fee mode
+      [el.lumpSumInput, el.lumpMonthInput, el.feeModeSelect].forEach(inp => {
+        inp.addEventListener('input', calculateLoan);
+        inp.addEventListener('change', calculateLoan);
+      });
+
+      // toggle schedule
+      el.toggleScheduleBtn.addEventListener('click', () => {
+        const isHidden = el.scheduleWrapper.style.display === 'none';
+        el.scheduleWrapper.style.display = isHidden ? 'block' : 'none';
+        el.toggleScheduleBtn.textContent = isHidden ? 'Hide schedule' : 'Show schedule';
+      });
+
+      // bank preset buttons
+      el.bankPresets.addEventListener('click', (e) => {
+        const btn = e.target.closest('.bank-btn');
+        if (!btn) return;
+        const bankKey = btn.dataset.bank;
+        currentBank = bankKey;
+        // update active class
+        document.querySelectorAll('.bank-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const preset = BANK_PRESETS[bankKey];
+        if (preset) {
+          // set rate, term max, and slider limits
+          el.rateInput.value = preset.rate;
+          el.rateSlider.value = preset.rate;
+          const maxTerm = preset.maxTerm;
+          el.termInput.max = maxTerm;
+          el.termSlider.max = maxTerm;
+          if (parseFloat(el.termInput.value) > maxTerm) {
+            el.termInput.value = maxTerm;
+            el.termSlider.value = maxTerm;
+          }
+        }
+        calculateLoan();
+      });
+
+      // initial active bank (custom)
+      document.querySelector('.bank-btn[data-bank="custom"]').classList.add('active');
+
+      // window resize redraw chart
+      window.addEventListener('resize', () => {
+        // debounce by requestAnimationFrame
+        if (window._resizeTimer) clearTimeout(window._resizeTimer);
+        window._resizeTimer = setTimeout(() => {
+          calculateLoan(); // will redraw chart
+        }, 120);
+      });
+
+      // initial calculation
+      calculateLoan();
+    })();
+  </script>
+</body>
+</html>
