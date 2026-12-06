@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://realloancalculator.vercel.app/sitemap.xml
