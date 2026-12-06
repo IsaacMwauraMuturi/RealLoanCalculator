@@ -109,5 +109,5 @@ No build tools, no package manager, no third-party runtime dependencies.
 ### Run locally
 
 ```bash
-git clone https://github.com/<your-username>/RealLoanCalculator.git
+git clone https://github.com/IsaacMwauraMuturi/RealLoanCalculator.git
 cd RealLoanCalculator
